@@ -1,0 +1,3 @@
+is_weekend,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+False,1684444,12.94,7.78,2.13,21.5
+True,641227,15.52,10.61,2.34,23.95

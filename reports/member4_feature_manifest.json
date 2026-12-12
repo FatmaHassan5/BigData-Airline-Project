@@ -1,0 +1,37 @@
+{
+  "dataset": "data/processed/flight_delay_model_data.parquet",
+  "target": "is_arr_delayed_15",
+  "core_categorical": [
+    "Reporting_Airline",
+    "Origin",
+    "Dest",
+    "season",
+    "dep_time_of_day",
+    "distance_band"
+  ],
+  "core_numeric": [
+    "CRSDepTime",
+    "CRSArrTime",
+    "CRSElapsedTime",
+    "Distance",
+    "flight_day_of_week",
+    "flight_month",
+    "is_weekend",
+    "crs_dep_hour"
+  ],
+  "extra_categorical": [
+    "scheduled_departure_period",
+    "departure_hour_group",
+    "scheduled_flight_duration_group",
+    "carrier_route"
+  ],
+  "extra_numeric": [
+    "is_peak_departure",
+    "is_holiday_period",
+    "origin_hour_scheduled_departures",
+    "dest_hour_scheduled_arrivals"
+  ],
+  "metadata_not_features": [
+    "flight_date"
+  ]
+}

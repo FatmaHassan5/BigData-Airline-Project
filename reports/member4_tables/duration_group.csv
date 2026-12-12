@@ -1,0 +1,5 @@
+scheduled_flight_duration_group,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+Very Short (<90 min),460404,11.77,8.03,2.55,20.67
+Short (90-179 min),1271526,14.15,9.4,2.36,22.67
+Medium (180-299 min),463886,14.31,7.95,1.67,22.72
+Long (>=300 min),129855,13.14,4.32,1.09,20.71

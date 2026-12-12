@@ -1,0 +1,4 @@
+distance_band,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+Short (<500 mi),781492,12.54,8.38,2.74,21.17
+Medium (500-1499 mi),1233113,14.42,9.38,2.11,22.99
+Long (>=1500 mi),311066,13.39,5.73,1.14,21.45

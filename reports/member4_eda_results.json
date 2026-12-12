@@ -1,0 +1,4087 @@
+{
+  "generated_at": "2026-12-12T12:13:47",
+  "record_counts": {
+    "input_clean_rows": 2325671,
+    "completed_flights": 2268105,
+    "model_rows": 2268105,
+    "excluded_cancelled_or_diverted": 57566,
+    "dropped_missing": 0,
+    "target_0": 1765190,
+    "target_1": 502915,
+    "delayed_pct": 22.17
+  },
+  "new_features": [
+    "scheduled_departure_period",
+    "is_peak_departure",
+    "departure_hour_group",
+    "route_type",
+    "scheduled_flight_duration_group",
+    "carrier_route",
+    "is_holiday_period",
+    "origin_hour_scheduled_departures",
+    "dest_hour_scheduled_arrivals",
+    "route_scheduled_flights"
+  ],
+  "model_features": {
+    "dataset": "data/processed/flight_delay_model_data.parquet",
+    "target": "is_arr_delayed_15",
+    "core_categorical": [
+      "Reporting_Airline",
+      "Origin",
+      "Dest",
+      "season",
+      "dep_time_of_day",
+      "distance_band"
+    ],
+    "core_numeric": [
+      "CRSDepTime",
+      "CRSArrTime",
+      "CRSElapsedTime",
+      "Distance",
+      "flight_day_of_week",
+      "flight_month",
+      "is_weekend",
+      "crs_dep_hour"
+    ],
+    "extra_categorical": [
+      "scheduled_departure_period",
+      "departure_hour_group",
+      "scheduled_flight_duration_group",
+      "carrier_route"
+    ],
+    "extra_numeric": [
+      "is_peak_departure",
+      "is_holiday_period",
+      "origin_hour_scheduled_departures",
+      "dest_hour_scheduled_arrivals"
+    ],
+    "metadata_not_features": [
+      "flight_date"
+    ]
+  },
+  "class_weights": {
+    "0": 0.6425,
+    "1": 2.255
+  },
+  "categorical_cardinality": {
+    "Reporting_Airline": 14,
+    "Origin": 349,
+    "Dest": 349,
+    "season": 4,
+    "dep_time_of_day": 4,
+    "distance_band": 3,
+    "scheduled_departure_period": 6,
+    "departure_hour_group": 8,
+    "scheduled_flight_duration_group": 4,
+    "carrier_route": 12266
+  },
+  "validation_checks": {
+    "row_count_matches": true,
+    "no_missing_values": true,
+    "no_leakage_columns": true,
+    "only_completed_flights": true,
+    "target_is_binary": true,
+    "route_volume_excluded": true,
+    "all_features_present": true
+  },
+  "environment": {
+    "spark": "3.5.5",
+    "python": "3.11.9",
+    "platform": "Windows"
+  },
+  "results": {
+    "carrier_performance": [
+      {
+        "carrier": "F9",
+        "carrier_name": "Frontier",
+        "total_flights": 66433,
+        "avg_dep_delay": 19.28,
+        "avg_arr_delay": 15.21,
+        "cancellation_rate_pct": 2.12,
+        "delayed_pct": 28.09
+      },
+      {
+        "carrier": "OH",
+        "carrier_name": "PSA Airlines",
+        "total_flights": 83365,
+        "avg_dep_delay": 20.45,
+        "avg_arr_delay": 16.92,
+        "cancellation_rate_pct": 5.51,
+        "delayed_pct": 26.75
+      },
+      {
+        "carrier": "AA",
+        "carrier_name": "American Airlines",
+        "total_flights": 324027,
+        "avg_dep_delay": 19.41,
+        "avg_arr_delay": 14.04,
+        "cancellation_rate_pct": 2.66,
+        "delayed_pct": 25.84
+      },
+      {
+        "carrier": "B6",
+        "carrier_name": "JetBlue",
+        "total_flights": 78428,
+        "avg_dep_delay": 15.58,
+        "avg_arr_delay": 10.25,
+        "cancellation_rate_pct": 2.54,
+        "delayed_pct": 25.15
+      },
+      {
+        "carrier": "G4",
+        "carrier_name": "Allegiant",
+        "total_flights": 43901,
+        "avg_dep_delay": 15.06,
+        "avg_arr_delay": 12.65,
+        "cancellation_rate_pct": 0.61,
+        "delayed_pct": 24.88
+      },
+      {
+        "carrier": "AS",
+        "carrier_name": "Alaska Airlines",
+        "total_flights": 80559,
+        "avg_dep_delay": 7.55,
+        "avg_arr_delay": 3.91,
+        "cancellation_rate_pct": 1.36,
+        "delayed_pct": 21.98
+      },
+      {
+        "carrier": "UA",
+        "carrier_name": "United Airlines",
+        "total_flights": 262742,
+        "avg_dep_delay": 13.68,
+        "avg_arr_delay": 8.58,
+        "cancellation_rate_pct": 1.4,
+        "delayed_pct": 21.92
+      },
+      {
+        "carrier": "MQ",
+        "carrier_name": "Envoy Air",
+        "total_flights": 98405,
+        "avg_dep_delay": 9.73,
+        "avg_arr_delay": 6.46,
+        "cancellation_rate_pct": 3.54,
+        "delayed_pct": 21.3
+      },
+      {
+        "carrier": "WN",
+        "carrier_name": "Southwest",
+        "total_flights": 462541,
+        "avg_dep_delay": 12.88,
+        "avg_arr_delay": 5.98,
+        "cancellation_rate_pct": 1.55,
+        "delayed_pct": 21.13
+      },
+      {
+        "carrier": "YX",
+        "carrier_name": "Republic Airways",
+        "total_flights": 115969,
+        "avg_dep_delay": 9.16,
+        "avg_arr_delay": 5.43,
+        "cancellation_rate_pct": 4.87,
+        "delayed_pct": 20.73
+      },
+      {
+        "carrier": "OO",
+        "carrier_name": "SkyWest",
+        "total_flights": 278578,
+        "avg_dep_delay": 12.18,
+        "avg_arr_delay": 8.53,
+        "cancellation_rate_pct": 2.15,
+        "delayed_pct": 20.4
+      },
+      {
+        "carrier": "NK",
+        "carrier_name": "Spirit",
+        "total_flights": 64947,
+        "avg_dep_delay": 11.44,
+        "avg_arr_delay": 5.07,
+        "cancellation_rate_pct": 1.93,
+        "delayed_pct": 20.19
+      },
+      {
+        "carrier": "DL",
+        "carrier_name": "Delta Air Lines",
+        "total_flights": 339035,
+        "avg_dep_delay": 12.07,
+        "avg_arr_delay": 6.21,
+        "cancellation_rate_pct": 1.57,
+        "delayed_pct": 20.03
+      },
+      {
+        "carrier": "HA",
+        "carrier_name": "Hawaiian Airlines",
+        "total_flights": 26741,
+        "avg_dep_delay": 7.67,
+        "avg_arr_delay": 7.05,
+        "cancellation_rate_pct": 1.36,
+        "delayed_pct": 17.59
+      }
+    ],
+    "airports_all": [
+      {
+        "airport": "ORD",
+        "city": "Chicago, IL",
+        "departures": 106985,
+        "cancellation_rate_pct": 2.9,
+        "avg_dep_delay": 17.93,
+        "arrivals": 107011,
+        "completed_arrivals": 103463,
+        "avg_arr_delay": 14.96,
+        "arr_delayed_pct": 25.98,
+        "total_movements": 213996
+      },
+      {
+        "airport": "DFW",
+        "city": "Dallas/Fort Worth, TX",
+        "departures": 104804,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 19.77,
+        "arrivals": 104808,
+        "completed_arrivals": 100010,
+        "avg_arr_delay": 15.82,
+        "arr_delayed_pct": 25.78,
+        "total_movements": 209612
+      },
+      {
+        "airport": "DEN",
+        "city": "Denver, CO",
+        "departures": 104725,
+        "cancellation_rate_pct": 1.21,
+        "avg_dep_delay": 16.52,
+        "arrivals": 104749,
+        "completed_arrivals": 102829,
+        "avg_arr_delay": 10.16,
+        "arr_delayed_pct": 23.52,
+        "total_movements": 209474
+      },
+      {
+        "airport": "ATL",
+        "city": "Atlanta, GA",
+        "departures": 103810,
+        "cancellation_rate_pct": 2.46,
+        "avg_dep_delay": 14.93,
+        "arrivals": 103794,
+        "completed_arrivals": 100876,
+        "avg_arr_delay": 6.51,
+        "arr_delayed_pct": 19.45,
+        "total_movements": 207604
+      },
+      {
+        "airport": "PHX",
+        "city": "Phoenix, AZ",
+        "departures": 66760,
+        "cancellation_rate_pct": 1.12,
+        "avg_dep_delay": 10.98,
+        "arrivals": 66782,
+        "completed_arrivals": 65922,
+        "avg_arr_delay": 7.01,
+        "arr_delayed_pct": 19.94,
+        "total_movements": 133542
+      },
+      {
+        "airport": "CLT",
+        "city": "Charlotte, NC",
+        "departures": 65495,
+        "cancellation_rate_pct": 2.24,
+        "avg_dep_delay": 14.82,
+        "arrivals": 65489,
+        "completed_arrivals": 63896,
+        "avg_arr_delay": 7.37,
+        "arr_delayed_pct": 19.29,
+        "total_movements": 130984
+      },
+      {
+        "airport": "LAX",
+        "city": "Los Angeles, CA",
+        "departures": 63420,
+        "cancellation_rate_pct": 1.07,
+        "avg_dep_delay": 10.03,
+        "arrivals": 63409,
+        "completed_arrivals": 62625,
+        "avg_arr_delay": 3.34,
+        "arr_delayed_pct": 18.57,
+        "total_movements": 126829
+      },
+      {
+        "airport": "LAS",
+        "city": "Las Vegas, NV",
+        "departures": 61215,
+        "cancellation_rate_pct": 1.06,
+        "avg_dep_delay": 11.84,
+        "arrivals": 61198,
+        "completed_arrivals": 60455,
+        "avg_arr_delay": 5.71,
+        "arr_delayed_pct": 20.81,
+        "total_movements": 122413
+      },
+      {
+        "airport": "MCO",
+        "city": "Orlando, FL",
+        "departures": 54037,
+        "cancellation_rate_pct": 1.42,
+        "avg_dep_delay": 14.7,
+        "arrivals": 54003,
+        "completed_arrivals": 53002,
+        "avg_arr_delay": 8.35,
+        "arr_delayed_pct": 23.15,
+        "total_movements": 108040
+      },
+      {
+        "airport": "SEA",
+        "city": "Seattle, WA",
+        "departures": 53791,
+        "cancellation_rate_pct": 1.07,
+        "avg_dep_delay": 9.39,
+        "arrivals": 53802,
+        "completed_arrivals": 53045,
+        "avg_arr_delay": 3.11,
+        "arr_delayed_pct": 19.76,
+        "total_movements": 107593
+      },
+      {
+        "airport": "SFO",
+        "city": "San Francisco, CA",
+        "departures": 47992,
+        "cancellation_rate_pct": 1.01,
+        "avg_dep_delay": 9.74,
+        "arrivals": 47996,
+        "completed_arrivals": 47435,
+        "avg_arr_delay": 5.6,
+        "arr_delayed_pct": 22.77,
+        "total_movements": 95988
+      },
+      {
+        "airport": "DCA",
+        "city": "Washington, DC",
+        "departures": 47546,
+        "cancellation_rate_pct": 5.71,
+        "avg_dep_delay": 17.67,
+        "arrivals": 47562,
+        "completed_arrivals": 44586,
+        "avg_arr_delay": 15.09,
+        "arr_delayed_pct": 27.15,
+        "total_movements": 95108
+      },
+      {
+        "airport": "BOS",
+        "city": "Boston, MA",
+        "departures": 47334,
+        "cancellation_rate_pct": 2.39,
+        "avg_dep_delay": 12.55,
+        "arrivals": 47344,
+        "completed_arrivals": 46152,
+        "avg_arr_delay": 7.78,
+        "arr_delayed_pct": 22.44,
+        "total_movements": 94678
+      },
+      {
+        "airport": "LGA",
+        "city": "New York, NY",
+        "departures": 45517,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 14.93,
+        "arrivals": 45506,
+        "completed_arrivals": 43516,
+        "avg_arr_delay": 13.03,
+        "arr_delayed_pct": 26.14,
+        "total_movements": 91023
+      },
+      {
+        "airport": "EWR",
+        "city": "Newark, NJ",
+        "departures": 40532,
+        "cancellation_rate_pct": 3.79,
+        "avg_dep_delay": 16.92,
+        "arrivals": 40547,
+        "completed_arrivals": 38743,
+        "avg_arr_delay": 17.2,
+        "arr_delayed_pct": 27.11,
+        "total_movements": 81079
+      },
+      {
+        "airport": "DTW",
+        "city": "Detroit, MI",
+        "departures": 40445,
+        "cancellation_rate_pct": 1.67,
+        "avg_dep_delay": 13.32,
+        "arrivals": 40455,
+        "completed_arrivals": 39691,
+        "avg_arr_delay": 7.89,
+        "arr_delayed_pct": 20.14,
+        "total_movements": 80900
+      },
+      {
+        "airport": "IAH",
+        "city": "Houston, TX",
+        "departures": 39093,
+        "cancellation_rate_pct": 2.17,
+        "avg_dep_delay": 17.18,
+        "arrivals": 39100,
+        "completed_arrivals": 38080,
+        "avg_arr_delay": 7.84,
+        "arr_delayed_pct": 21.33,
+        "total_movements": 78193
+      },
+      {
+        "airport": "MIA",
+        "city": "Miami, FL",
+        "departures": 38409,
+        "cancellation_rate_pct": 1.85,
+        "avg_dep_delay": 17.0,
+        "arrivals": 38420,
+        "completed_arrivals": 37586,
+        "avg_arr_delay": 10.55,
+        "arr_delayed_pct": 23.32,
+        "total_movements": 76829
+      },
+      {
+        "airport": "SLC",
+        "city": "Salt Lake City, UT",
+        "departures": 38408,
+        "cancellation_rate_pct": 0.84,
+        "avg_dep_delay": 7.32,
+        "arrivals": 38334,
+        "completed_arrivals": 37993,
+        "avg_arr_delay": 0.75,
+        "arr_delayed_pct": 15.06,
+        "total_movements": 76742
+      },
+      {
+        "airport": "MSP",
+        "city": "Minneapolis, MN",
+        "departures": 37022,
+        "cancellation_rate_pct": 1.09,
+        "avg_dep_delay": 11.35,
+        "arrivals": 37012,
+        "completed_arrivals": 36551,
+        "avg_arr_delay": 5.98,
+        "arr_delayed_pct": 18.68,
+        "total_movements": 74034
+      },
+      {
+        "airport": "JFK",
+        "city": "New York, NY",
+        "departures": 34843,
+        "cancellation_rate_pct": 2.84,
+        "avg_dep_delay": 13.6,
+        "arrivals": 34829,
+        "completed_arrivals": 33645,
+        "avg_arr_delay": 7.39,
+        "arr_delayed_pct": 22.15,
+        "total_movements": 69672
+      },
+      {
+        "airport": "BNA",
+        "city": "Nashville, TN",
+        "departures": 34508,
+        "cancellation_rate_pct": 2.04,
+        "avg_dep_delay": 15.0,
+        "arrivals": 34501,
+        "completed_arrivals": 33670,
+        "avg_arr_delay": 8.74,
+        "arr_delayed_pct": 22.76,
+        "total_movements": 69009
+      },
+      {
+        "airport": "SAN",
+        "city": "San Diego, CA",
+        "departures": 32170,
+        "cancellation_rate_pct": 1.57,
+        "avg_dep_delay": 12.15,
+        "arrivals": 32164,
+        "completed_arrivals": 31571,
+        "avg_arr_delay": 7.69,
+        "arr_delayed_pct": 24.09,
+        "total_movements": 64334
+      },
+      {
+        "airport": "BWI",
+        "city": "Baltimore, MD",
+        "departures": 31844,
+        "cancellation_rate_pct": 2.51,
+        "avg_dep_delay": 16.35,
+        "arrivals": 31850,
+        "completed_arrivals": 30989,
+        "avg_arr_delay": 6.42,
+        "arr_delayed_pct": 20.05,
+        "total_movements": 63694
+      },
+      {
+        "airport": "PHL",
+        "city": "Philadelphia, PA",
+        "departures": 31803,
+        "cancellation_rate_pct": 2.71,
+        "avg_dep_delay": 18.14,
+        "arrivals": 31795,
+        "completed_arrivals": 30833,
+        "avg_arr_delay": 14.59,
+        "arr_delayed_pct": 24.49,
+        "total_movements": 63598
+      },
+      {
+        "airport": "FLL",
+        "city": "Fort Lauderdale, FL",
+        "departures": 30278,
+        "cancellation_rate_pct": 1.82,
+        "avg_dep_delay": 14.91,
+        "arrivals": 30278,
+        "completed_arrivals": 29610,
+        "avg_arr_delay": 8.49,
+        "arr_delayed_pct": 23.36,
+        "total_movements": 60556
+      },
+      {
+        "airport": "AUS",
+        "city": "Austin, TX",
+        "departures": 28695,
+        "cancellation_rate_pct": 1.41,
+        "avg_dep_delay": 15.3,
+        "arrivals": 28706,
+        "completed_arrivals": 28278,
+        "avg_arr_delay": 8.45,
+        "arr_delayed_pct": 23.55,
+        "total_movements": 57401
+      },
+      {
+        "airport": "TPA",
+        "city": "Tampa, FL",
+        "departures": 26942,
+        "cancellation_rate_pct": 1.71,
+        "avg_dep_delay": 13.48,
+        "arrivals": 26946,
+        "completed_arrivals": 26473,
+        "avg_arr_delay": 10.22,
+        "arr_delayed_pct": 24.7,
+        "total_movements": 53888
+      },
+      {
+        "airport": "MDW",
+        "city": "Chicago, IL",
+        "departures": 24391,
+        "cancellation_rate_pct": 2.27,
+        "avg_dep_delay": 13.37,
+        "arrivals": 24392,
+        "completed_arrivals": 23711,
+        "avg_arr_delay": 6.24,
+        "arr_delayed_pct": 20.17,
+        "total_movements": 48783
+      },
+      {
+        "airport": "DAL",
+        "city": "Dallas, TX",
+        "departures": 23970,
+        "cancellation_rate_pct": 2.76,
+        "avg_dep_delay": 15.08,
+        "arrivals": 23969,
+        "completed_arrivals": 23178,
+        "avg_arr_delay": 5.79,
+        "arr_delayed_pct": 20.99,
+        "total_movements": 47939
+      },
+      {
+        "airport": "STL",
+        "city": "St. Louis, MO",
+        "departures": 21213,
+        "cancellation_rate_pct": 2.52,
+        "avg_dep_delay": 13.7,
+        "arrivals": 21219,
+        "completed_arrivals": 20657,
+        "avg_arr_delay": 5.92,
+        "arr_delayed_pct": 20.49,
+        "total_movements": 42432
+      },
+      {
+        "airport": "PDX",
+        "city": "Portland, OR",
+        "departures": 20004,
+        "cancellation_rate_pct": 0.98,
+        "avg_dep_delay": 7.57,
+        "arrivals": 20006,
+        "completed_arrivals": 19789,
+        "avg_arr_delay": 3.6,
+        "arr_delayed_pct": 18.78,
+        "total_movements": 40010
+      },
+      {
+        "airport": "HNL",
+        "city": "Honolulu, HI",
+        "departures": 19814,
+        "cancellation_rate_pct": 1.34,
+        "avg_dep_delay": 6.31,
+        "arrivals": 19813,
+        "completed_arrivals": 19485,
+        "avg_arr_delay": 2.57,
+        "arr_delayed_pct": 14.96,
+        "total_movements": 39627
+      },
+      {
+        "airport": "SMF",
+        "city": "Sacramento, CA",
+        "departures": 19242,
+        "cancellation_rate_pct": 0.91,
+        "avg_dep_delay": 7.87,
+        "arrivals": 19242,
+        "completed_arrivals": 19041,
+        "avg_arr_delay": 3.35,
+        "arr_delayed_pct": 18.91,
+        "total_movements": 38484
+      },
+      {
+        "airport": "IAD",
+        "city": "Washington, DC",
+        "departures": 18881,
+        "cancellation_rate_pct": 1.92,
+        "avg_dep_delay": 14.48,
+        "arrivals": 18839,
+        "completed_arrivals": 18429,
+        "avg_arr_delay": 7.3,
+        "arr_delayed_pct": 19.78,
+        "total_movements": 37720
+      },
+      {
+        "airport": "RDU",
+        "city": "Raleigh/Durham, NC",
+        "departures": 18436,
+        "cancellation_rate_pct": 2.37,
+        "avg_dep_delay": 14.28,
+        "arrivals": 18437,
+        "completed_arrivals": 18002,
+        "avg_arr_delay": 8.86,
+        "arr_delayed_pct": 23.09,
+        "total_movements": 36873
+      },
+      {
+        "airport": "HOU",
+        "city": "Houston, TX",
+        "departures": 18390,
+        "cancellation_rate_pct": 2.33,
+        "avg_dep_delay": 12.99,
+        "arrivals": 18383,
+        "completed_arrivals": 17861,
+        "avg_arr_delay": 5.81,
+        "arr_delayed_pct": 21.5,
+        "total_movements": 36773
+      },
+      {
+        "airport": "MSY",
+        "city": "New Orleans, LA",
+        "departures": 17089,
+        "cancellation_rate_pct": 3.44,
+        "avg_dep_delay": 14.51,
+        "arrivals": 17087,
+        "completed_arrivals": 16507,
+        "avg_arr_delay": 8.28,
+        "arr_delayed_pct": 22.72,
+        "total_movements": 34176
+      },
+      {
+        "airport": "MCI",
+        "city": "Kansas City, MO",
+        "departures": 15848,
+        "cancellation_rate_pct": 3.06,
+        "avg_dep_delay": 12.46,
+        "arrivals": 15850,
+        "completed_arrivals": 15344,
+        "avg_arr_delay": 9.59,
+        "arr_delayed_pct": 22.94,
+        "total_movements": 31698
+      },
+      {
+        "airport": "IND",
+        "city": "Indianapolis, IN",
+        "departures": 15567,
+        "cancellation_rate_pct": 2.63,
+        "avg_dep_delay": 10.61,
+        "arrivals": 15573,
+        "completed_arrivals": 15117,
+        "avg_arr_delay": 8.41,
+        "arr_delayed_pct": 22.99,
+        "total_movements": 31140
+      },
+      {
+        "airport": "SJC",
+        "city": "San Jose, CA",
+        "departures": 15299,
+        "cancellation_rate_pct": 0.83,
+        "avg_dep_delay": 6.47,
+        "arrivals": 15291,
+        "completed_arrivals": 15154,
+        "avg_arr_delay": 1.08,
+        "arr_delayed_pct": 17.03,
+        "total_movements": 30590
+      },
+      {
+        "airport": "SNA",
+        "city": "Santa Ana, CA",
+        "departures": 14868,
+        "cancellation_rate_pct": 1.33,
+        "avg_dep_delay": 11.96,
+        "arrivals": 14869,
+        "completed_arrivals": 14629,
+        "avg_arr_delay": 2.27,
+        "arr_delayed_pct": 18.1,
+        "total_movements": 29737
+      },
+      {
+        "airport": "CMH",
+        "city": "Columbus, OH",
+        "departures": 14681,
+        "cancellation_rate_pct": 2.08,
+        "avg_dep_delay": 11.28,
+        "arrivals": 14687,
+        "completed_arrivals": 14354,
+        "avg_arr_delay": 8.6,
+        "arr_delayed_pct": 23.23,
+        "total_movements": 29368
+      },
+      {
+        "airport": "PIT",
+        "city": "Pittsburgh, PA",
+        "departures": 14214,
+        "cancellation_rate_pct": 1.99,
+        "avg_dep_delay": 9.41,
+        "arrivals": 14207,
+        "completed_arrivals": 13884,
+        "avg_arr_delay": 8.26,
+        "arr_delayed_pct": 22.25,
+        "total_movements": 28421
+      },
+      {
+        "airport": "SAT",
+        "city": "San Antonio, TX",
+        "departures": 13775,
+        "cancellation_rate_pct": 1.81,
+        "avg_dep_delay": 9.96,
+        "arrivals": 13779,
+        "completed_arrivals": 13532,
+        "avg_arr_delay": 8.33,
+        "arr_delayed_pct": 23.35,
+        "total_movements": 27554
+      },
+      {
+        "airport": "CLE",
+        "city": "Cleveland, OH",
+        "departures": 13138,
+        "cancellation_rate_pct": 2.35,
+        "avg_dep_delay": 11.65,
+        "arrivals": 13203,
+        "completed_arrivals": 12889,
+        "avg_arr_delay": 8.8,
+        "arr_delayed_pct": 23.14,
+        "total_movements": 26341
+      },
+      {
+        "airport": "RSW",
+        "city": "Fort Myers, FL",
+        "departures": 12567,
+        "cancellation_rate_pct": 1.6,
+        "avg_dep_delay": 11.2,
+        "arrivals": 12562,
+        "completed_arrivals": 12350,
+        "avg_arr_delay": 6.08,
+        "arr_delayed_pct": 21.65,
+        "total_movements": 25129
+      },
+      {
+        "airport": "SJU",
+        "city": "San Juan, PR",
+        "departures": 12459,
+        "cancellation_rate_pct": 1.16,
+        "avg_dep_delay": 15.88,
+        "arrivals": 12459,
+        "completed_arrivals": 12278,
+        "avg_arr_delay": 13.2,
+        "arr_delayed_pct": 26.7,
+        "total_movements": 24918
+      },
+      {
+        "airport": "OAK",
+        "city": "Oakland, CA",
+        "departures": 11582,
+        "cancellation_rate_pct": 1.03,
+        "avg_dep_delay": 8.84,
+        "arrivals": 11585,
+        "completed_arrivals": 11446,
+        "avg_arr_delay": 1.47,
+        "arr_delayed_pct": 17.83,
+        "total_movements": 23167
+      },
+      {
+        "airport": "CVG",
+        "city": "Cincinnati, OH",
+        "departures": 11087,
+        "cancellation_rate_pct": 2.65,
+        "avg_dep_delay": 14.15,
+        "arrivals": 11090,
+        "completed_arrivals": 10784,
+        "avg_arr_delay": 12.76,
+        "arr_delayed_pct": 25.96,
+        "total_movements": 22177
+      },
+      {
+        "airport": "PBI",
+        "city": "West Palm Beach/Palm Beach, FL",
+        "departures": 10796,
+        "cancellation_rate_pct": 2.07,
+        "avg_dep_delay": 17.47,
+        "arrivals": 10795,
+        "completed_arrivals": 10551,
+        "avg_arr_delay": 9.94,
+        "arr_delayed_pct": 26.06,
+        "total_movements": 21591
+      },
+      {
+        "airport": "BUR",
+        "city": "Burbank, CA",
+        "departures": 10220,
+        "cancellation_rate_pct": 1.78,
+        "avg_dep_delay": 8.51,
+        "arrivals": 10219,
+        "completed_arrivals": 10025,
+        "avg_arr_delay": 3.57,
+        "arr_delayed_pct": 19.17,
+        "total_movements": 20439
+      },
+      {
+        "airport": "JAX",
+        "city": "Jacksonville, FL",
+        "departures": 9524,
+        "cancellation_rate_pct": 2.52,
+        "avg_dep_delay": 16.07,
+        "arrivals": 9521,
+        "completed_arrivals": 9287,
+        "avg_arr_delay": 11.39,
+        "arr_delayed_pct": 25.1,
+        "total_movements": 19045
+      },
+      {
+        "airport": "MKE",
+        "city": "Milwaukee, WI",
+        "departures": 9064,
+        "cancellation_rate_pct": 2.57,
+        "avg_dep_delay": 11.97,
+        "arrivals": 9063,
+        "completed_arrivals": 8819,
+        "avg_arr_delay": 10.06,
+        "arr_delayed_pct": 23.62,
+        "total_movements": 18127
+      },
+      {
+        "airport": "ONT",
+        "city": "Ontario, CA",
+        "departures": 8769,
+        "cancellation_rate_pct": 1.39,
+        "avg_dep_delay": 9.3,
+        "arrivals": 8771,
+        "completed_arrivals": 8615,
+        "avg_arr_delay": 5.93,
+        "arr_delayed_pct": 20.87,
+        "total_movements": 17540
+      },
+      {
+        "airport": "OGG",
+        "city": "Kahului, HI",
+        "departures": 8592,
+        "cancellation_rate_pct": 1.39,
+        "avg_dep_delay": 6.85,
+        "arrivals": 8590,
+        "completed_arrivals": 8468,
+        "avg_arr_delay": -1.52,
+        "arr_delayed_pct": 11.43,
+        "total_movements": 17182
+      },
+      {
+        "airport": "CHS",
+        "city": "Charleston, SC",
+        "departures": 8337,
+        "cancellation_rate_pct": 3.61,
+        "avg_dep_delay": 15.48,
+        "arrivals": 8333,
+        "completed_arrivals": 8032,
+        "avg_arr_delay": 9.98,
+        "arr_delayed_pct": 23.54,
+        "total_movements": 16670
+      },
+      {
+        "airport": "ABQ",
+        "city": "Albuquerque, NM",
+        "departures": 8286,
+        "cancellation_rate_pct": 1.3,
+        "avg_dep_delay": 9.13,
+        "arrivals": 8286,
+        "completed_arrivals": 8181,
+        "avg_arr_delay": 6.29,
+        "arr_delayed_pct": 20.6,
+        "total_movements": 16572
+      },
+      {
+        "airport": "OMA",
+        "city": "Omaha, NE",
+        "departures": 8156,
+        "cancellation_rate_pct": 1.5,
+        "avg_dep_delay": 12.19,
+        "arrivals": 8153,
+        "completed_arrivals": 8004,
+        "avg_arr_delay": 8.89,
+        "arr_delayed_pct": 22.9,
+        "total_movements": 16309
+      },
+      {
+        "airport": "OKC",
+        "city": "Oklahoma City, OK",
+        "departures": 7977,
+        "cancellation_rate_pct": 1.88,
+        "avg_dep_delay": 11.15,
+        "arrivals": 7979,
+        "completed_arrivals": 7794,
+        "avg_arr_delay": 9.53,
+        "arr_delayed_pct": 24.31,
+        "total_movements": 15956
+      },
+      {
+        "airport": "BOI",
+        "city": "Boise, ID",
+        "departures": 7858,
+        "cancellation_rate_pct": 0.62,
+        "avg_dep_delay": 6.33,
+        "arrivals": 7861,
+        "completed_arrivals": 7790,
+        "avg_arr_delay": 2.51,
+        "arr_delayed_pct": 18.69,
+        "total_movements": 15719
+      },
+      {
+        "airport": "MEM",
+        "city": "Memphis, TN",
+        "departures": 7704,
+        "cancellation_rate_pct": 2.54,
+        "avg_dep_delay": 12.6,
+        "arrivals": 7698,
+        "completed_arrivals": 7473,
+        "avg_arr_delay": 10.05,
+        "arr_delayed_pct": 24.7,
+        "total_movements": 15402
+      },
+      {
+        "airport": "BDL",
+        "city": "Hartford, CT",
+        "departures": 7671,
+        "cancellation_rate_pct": 2.01,
+        "avg_dep_delay": 12.16,
+        "arrivals": 7677,
+        "completed_arrivals": 7518,
+        "avg_arr_delay": 9.44,
+        "arr_delayed_pct": 23.84,
+        "total_movements": 15348
+      },
+      {
+        "airport": "SDF",
+        "city": "Louisville, KY",
+        "departures": 7556,
+        "cancellation_rate_pct": 3.37,
+        "avg_dep_delay": 13.23,
+        "arrivals": 7557,
+        "completed_arrivals": 7280,
+        "avg_arr_delay": 9.94,
+        "arr_delayed_pct": 23.1,
+        "total_movements": 15113
+      },
+      {
+        "airport": "RNO",
+        "city": "Reno, NV",
+        "departures": 6980,
+        "cancellation_rate_pct": 0.97,
+        "avg_dep_delay": 8.29,
+        "arrivals": 6982,
+        "completed_arrivals": 6910,
+        "avg_arr_delay": 3.79,
+        "arr_delayed_pct": 19.55,
+        "total_movements": 13962
+      },
+      {
+        "airport": "TUS",
+        "city": "Tucson, AZ",
+        "departures": 6959,
+        "cancellation_rate_pct": 1.51,
+        "avg_dep_delay": 7.0,
+        "arrivals": 6961,
+        "completed_arrivals": 6861,
+        "avg_arr_delay": 4.58,
+        "arr_delayed_pct": 19.11,
+        "total_movements": 13920
+      },
+      {
+        "airport": "BUF",
+        "city": "Buffalo, NY",
+        "departures": 6823,
+        "cancellation_rate_pct": 2.64,
+        "avg_dep_delay": 13.79,
+        "arrivals": 6818,
+        "completed_arrivals": 6615,
+        "avg_arr_delay": 12.84,
+        "arr_delayed_pct": 26.85,
+        "total_movements": 13641
+      },
+      {
+        "airport": "ORF",
+        "city": "Norfolk, VA",
+        "departures": 6573,
+        "cancellation_rate_pct": 3.51,
+        "avg_dep_delay": 16.29,
+        "arrivals": 6577,
+        "completed_arrivals": 6341,
+        "avg_arr_delay": 12.67,
+        "arr_delayed_pct": 26.7,
+        "total_movements": 13150
+      },
+      {
+        "airport": "SAV",
+        "city": "Savannah, GA",
+        "departures": 6439,
+        "cancellation_rate_pct": 3.7,
+        "avg_dep_delay": 18.24,
+        "arrivals": 6437,
+        "completed_arrivals": 6198,
+        "avg_arr_delay": 11.53,
+        "arr_delayed_pct": 24.72,
+        "total_movements": 12876
+      },
+      {
+        "airport": "GRR",
+        "city": "Grand Rapids, MI",
+        "departures": 6142,
+        "cancellation_rate_pct": 2.07,
+        "avg_dep_delay": 11.89,
+        "arrivals": 6137,
+        "completed_arrivals": 6000,
+        "avg_arr_delay": 10.85,
+        "arr_delayed_pct": 24.02,
+        "total_movements": 12279
+      },
+      {
+        "airport": "TUL",
+        "city": "Tulsa, OK",
+        "departures": 6127,
+        "cancellation_rate_pct": 2.3,
+        "avg_dep_delay": 11.63,
+        "arrivals": 6127,
+        "completed_arrivals": 5988,
+        "avg_arr_delay": 9.95,
+        "arr_delayed_pct": 24.22,
+        "total_movements": 12254
+      },
+      {
+        "airport": "ANC",
+        "city": "Anchorage, AK",
+        "departures": 6003,
+        "cancellation_rate_pct": 1.4,
+        "avg_dep_delay": 6.97,
+        "arrivals": 6003,
+        "completed_arrivals": 5895,
+        "avg_arr_delay": 6.17,
+        "arr_delayed_pct": 24.44,
+        "total_movements": 12006
+      },
+      {
+        "airport": "SRQ",
+        "city": "Sarasota/Bradenton, FL",
+        "departures": 5964,
+        "cancellation_rate_pct": 1.16,
+        "avg_dep_delay": 10.83,
+        "arrivals": 5966,
+        "completed_arrivals": 5884,
+        "avg_arr_delay": 6.66,
+        "arr_delayed_pct": 21.28,
+        "total_movements": 11930
+      },
+      {
+        "airport": "GEG",
+        "city": "Spokane, WA",
+        "departures": 5964,
+        "cancellation_rate_pct": 0.72,
+        "avg_dep_delay": 6.6,
+        "arrivals": 5962,
+        "completed_arrivals": 5914,
+        "avg_arr_delay": 4.32,
+        "arr_delayed_pct": 19.95,
+        "total_movements": 11926
+      },
+      {
+        "airport": "RIC",
+        "city": "Richmond, VA",
+        "departures": 5878,
+        "cancellation_rate_pct": 3.08,
+        "avg_dep_delay": 13.87,
+        "arrivals": 5880,
+        "completed_arrivals": 5706,
+        "avg_arr_delay": 10.64,
+        "arr_delayed_pct": 25.31,
+        "total_movements": 11758
+      },
+      {
+        "airport": "ELP",
+        "city": "El Paso, TX",
+        "departures": 5710,
+        "cancellation_rate_pct": 1.37,
+        "avg_dep_delay": 9.65,
+        "arrivals": 5710,
+        "completed_arrivals": 5619,
+        "avg_arr_delay": 8.08,
+        "arr_delayed_pct": 22.78,
+        "total_movements": 11420
+      },
+      {
+        "airport": "BHM",
+        "city": "Birmingham, AL",
+        "departures": 5631,
+        "cancellation_rate_pct": 2.72,
+        "avg_dep_delay": 12.8,
+        "arrivals": 5634,
+        "completed_arrivals": 5472,
+        "avg_arr_delay": 9.64,
+        "arr_delayed_pct": 22.97,
+        "total_movements": 11265
+      },
+      {
+        "airport": "LGB",
+        "city": "Long Beach, CA",
+        "departures": 5548,
+        "cancellation_rate_pct": 0.56,
+        "avg_dep_delay": 5.82,
+        "arrivals": 5548,
+        "completed_arrivals": 5515,
+        "avg_arr_delay": 1.06,
+        "arr_delayed_pct": 16.25,
+        "total_movements": 11096
+      },
+      {
+        "airport": "PSP",
+        "city": "Palm Springs, CA",
+        "departures": 5368,
+        "cancellation_rate_pct": 0.84,
+        "avg_dep_delay": 7.99,
+        "arrivals": 5371,
+        "completed_arrivals": 5325,
+        "avg_arr_delay": 2.36,
+        "arr_delayed_pct": 17.45,
+        "total_movements": 10739
+      },
+      {
+        "airport": "KOA",
+        "city": "Kona, HI",
+        "departures": 5280,
+        "cancellation_rate_pct": 1.34,
+        "avg_dep_delay": 5.23,
+        "arrivals": 5279,
+        "completed_arrivals": 5211,
+        "avg_arr_delay": -0.38,
+        "arr_delayed_pct": 13.39,
+        "total_movements": 10559
+      },
+      {
+        "airport": "LIH",
+        "city": "Lihue, HI",
+        "departures": 5232,
+        "cancellation_rate_pct": 1.7,
+        "avg_dep_delay": 4.38,
+        "arrivals": 5232,
+        "completed_arrivals": 5159,
+        "avg_arr_delay": -0.59,
+        "arr_delayed_pct": 12.21,
+        "total_movements": 10464
+      },
+      {
+        "airport": "PVD",
+        "city": "Providence, RI",
+        "departures": 5088,
+        "cancellation_rate_pct": 2.69,
+        "avg_dep_delay": 12.24,
+        "arrivals": 5091,
+        "completed_arrivals": 4972,
+        "avg_arr_delay": 9.18,
+        "arr_delayed_pct": 23.91,
+        "total_movements": 10179
+      },
+      {
+        "airport": "DSM",
+        "city": "Des Moines, IA",
+        "departures": 4772,
+        "cancellation_rate_pct": 3.25,
+        "avg_dep_delay": 14.87,
+        "arrivals": 4771,
+        "completed_arrivals": 4607,
+        "avg_arr_delay": 11.56,
+        "arr_delayed_pct": 24.03,
+        "total_movements": 9543
+      },
+      {
+        "airport": "GSP",
+        "city": "Greer, SC",
+        "departures": 4702,
+        "cancellation_rate_pct": 3.11,
+        "avg_dep_delay": 12.24,
+        "arrivals": 4704,
+        "completed_arrivals": 4541,
+        "avg_arr_delay": 11.8,
+        "arr_delayed_pct": 24.99,
+        "total_movements": 9406
+      },
+      {
+        "airport": "MYR",
+        "city": "Myrtle Beach, SC",
+        "departures": 4588,
+        "cancellation_rate_pct": 3.05,
+        "avg_dep_delay": 15.98,
+        "arrivals": 4584,
+        "completed_arrivals": 4468,
+        "avg_arr_delay": 9.76,
+        "arr_delayed_pct": 23.88,
+        "total_movements": 9172
+      },
+      {
+        "airport": "PNS",
+        "city": "Pensacola, FL",
+        "departures": 4575,
+        "cancellation_rate_pct": 3.83,
+        "avg_dep_delay": 14.93,
+        "arrivals": 4576,
+        "completed_arrivals": 4405,
+        "avg_arr_delay": 10.27,
+        "arr_delayed_pct": 23.13,
+        "total_movements": 9151
+      },
+      {
+        "airport": "COS",
+        "city": "Colorado Springs, CO",
+        "departures": 4385,
+        "cancellation_rate_pct": 2.21,
+        "avg_dep_delay": 15.51,
+        "arrivals": 4385,
+        "completed_arrivals": 4281,
+        "avg_arr_delay": 12.87,
+        "arr_delayed_pct": 27.14,
+        "total_movements": 8770
+      },
+      {
+        "airport": "FAT",
+        "city": "Fresno, CA",
+        "departures": 4364,
+        "cancellation_rate_pct": 0.99,
+        "avg_dep_delay": 10.39,
+        "arrivals": 4366,
+        "completed_arrivals": 4323,
+        "avg_arr_delay": 5.71,
+        "arr_delayed_pct": 20.52,
+        "total_movements": 8730
+      },
+      {
+        "airport": "LIT",
+        "city": "Little Rock, AR",
+        "departures": 4331,
+        "cancellation_rate_pct": 3.07,
+        "avg_dep_delay": 15.05,
+        "arrivals": 4330,
+        "completed_arrivals": 4168,
+        "avg_arr_delay": 9.04,
+        "arr_delayed_pct": 24.11,
+        "total_movements": 8661
+      },
+      {
+        "airport": "TYS",
+        "city": "Knoxville, TN",
+        "departures": 4310,
+        "cancellation_rate_pct": 2.76,
+        "avg_dep_delay": 18.43,
+        "arrivals": 4310,
+        "completed_arrivals": 4181,
+        "avg_arr_delay": 16.79,
+        "arr_delayed_pct": 28.32,
+        "total_movements": 8620
+      },
+      {
+        "airport": "XNA",
+        "city": "Fayetteville, AR",
+        "departures": 4241,
+        "cancellation_rate_pct": 2.45,
+        "avg_dep_delay": 14.85,
+        "arrivals": 4241,
+        "completed_arrivals": 4113,
+        "avg_arr_delay": 7.48,
+        "arr_delayed_pct": 21.76,
+        "total_movements": 8482
+      },
+      {
+        "airport": "ALB",
+        "city": "Albany, NY",
+        "departures": 4186,
+        "cancellation_rate_pct": 2.15,
+        "avg_dep_delay": 13.68,
+        "arrivals": 4186,
+        "completed_arrivals": 4089,
+        "avg_arr_delay": 11.22,
+        "arr_delayed_pct": 24.85,
+        "total_movements": 8372
+      },
+      {
+        "airport": "MSN",
+        "city": "Madison, WI",
+        "departures": 4174,
+        "cancellation_rate_pct": 2.59,
+        "avg_dep_delay": 12.33,
+        "arrivals": 4178,
+        "completed_arrivals": 4048,
+        "avg_arr_delay": 11.52,
+        "arr_delayed_pct": 23.91,
+        "total_movements": 8352
+      },
+      {
+        "airport": "ICT",
+        "city": "Wichita, KS",
+        "departures": 3696,
+        "cancellation_rate_pct": 3.41,
+        "avg_dep_delay": 16.38,
+        "arrivals": 3697,
+        "completed_arrivals": 3578,
+        "avg_arr_delay": 13.24,
+        "arr_delayed_pct": 25.21,
+        "total_movements": 7393
+      },
+      {
+        "airport": "HPN",
+        "city": "White Plains, NY",
+        "departures": 3650,
+        "cancellation_rate_pct": 2.6,
+        "avg_dep_delay": 11.57,
+        "arrivals": 3650,
+        "completed_arrivals": 3535,
+        "avg_arr_delay": 10.27,
+        "arr_delayed_pct": 23.39,
+        "total_movements": 7300
+      },
+      {
+        "airport": "SFB",
+        "city": "Sanford, FL",
+        "departures": 3530,
+        "cancellation_rate_pct": 0.51,
+        "avg_dep_delay": 19.17,
+        "arrivals": 3531,
+        "completed_arrivals": 3503,
+        "avg_arr_delay": 27.03,
+        "arr_delayed_pct": 37.31,
+        "total_movements": 7061
+      },
+      {
+        "airport": "SYR",
+        "city": "Syracuse, NY",
+        "departures": 3526,
+        "cancellation_rate_pct": 2.69,
+        "avg_dep_delay": 13.64,
+        "arrivals": 3522,
+        "completed_arrivals": 3398,
+        "avg_arr_delay": 10.31,
+        "arr_delayed_pct": 26.16,
+        "total_movements": 7048
+      },
+      {
+        "airport": "VPS",
+        "city": "Valparaiso, FL",
+        "departures": 3436,
+        "cancellation_rate_pct": 2.82,
+        "avg_dep_delay": 14.25,
+        "arrivals": 3436,
+        "completed_arrivals": 3327,
+        "avg_arr_delay": 9.35,
+        "arr_delayed_pct": 23.14,
+        "total_movements": 6872
+      },
+      {
+        "airport": "ROC",
+        "city": "Rochester, NY",
+        "departures": 3421,
+        "cancellation_rate_pct": 2.86,
+        "avg_dep_delay": 15.32,
+        "arrivals": 3423,
+        "completed_arrivals": 3316,
+        "avg_arr_delay": 11.41,
+        "arr_delayed_pct": 24.76,
+        "total_movements": 6844
+      },
+      {
+        "airport": "GSO",
+        "city": "Greensboro/High Point, NC",
+        "departures": 3420,
+        "cancellation_rate_pct": 3.74,
+        "avg_dep_delay": 11.97,
+        "arrivals": 3422,
+        "completed_arrivals": 3280,
+        "avg_arr_delay": 9.46,
+        "arr_delayed_pct": 24.33,
+        "total_movements": 6842
+      }
+    ],
+    "airports_busiest": [
+      {
+        "airport": "ORD",
+        "city": "Chicago, IL",
+        "departures": 106985,
+        "cancellation_rate_pct": 2.9,
+        "avg_dep_delay": 17.93,
+        "arrivals": 107011,
+        "completed_arrivals": 103463,
+        "avg_arr_delay": 14.96,
+        "arr_delayed_pct": 25.98,
+        "total_movements": 213996
+      },
+      {
+        "airport": "DFW",
+        "city": "Dallas/Fort Worth, TX",
+        "departures": 104804,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 19.77,
+        "arrivals": 104808,
+        "completed_arrivals": 100010,
+        "avg_arr_delay": 15.82,
+        "arr_delayed_pct": 25.78,
+        "total_movements": 209612
+      },
+      {
+        "airport": "DEN",
+        "city": "Denver, CO",
+        "departures": 104725,
+        "cancellation_rate_pct": 1.21,
+        "avg_dep_delay": 16.52,
+        "arrivals": 104749,
+        "completed_arrivals": 102829,
+        "avg_arr_delay": 10.16,
+        "arr_delayed_pct": 23.52,
+        "total_movements": 209474
+      },
+      {
+        "airport": "ATL",
+        "city": "Atlanta, GA",
+        "departures": 103810,
+        "cancellation_rate_pct": 2.46,
+        "avg_dep_delay": 14.93,
+        "arrivals": 103794,
+        "completed_arrivals": 100876,
+        "avg_arr_delay": 6.51,
+        "arr_delayed_pct": 19.45,
+        "total_movements": 207604
+      },
+      {
+        "airport": "PHX",
+        "city": "Phoenix, AZ",
+        "departures": 66760,
+        "cancellation_rate_pct": 1.12,
+        "avg_dep_delay": 10.98,
+        "arrivals": 66782,
+        "completed_arrivals": 65922,
+        "avg_arr_delay": 7.01,
+        "arr_delayed_pct": 19.94,
+        "total_movements": 133542
+      },
+      {
+        "airport": "CLT",
+        "city": "Charlotte, NC",
+        "departures": 65495,
+        "cancellation_rate_pct": 2.24,
+        "avg_dep_delay": 14.82,
+        "arrivals": 65489,
+        "completed_arrivals": 63896,
+        "avg_arr_delay": 7.37,
+        "arr_delayed_pct": 19.29,
+        "total_movements": 130984
+      },
+      {
+        "airport": "LAX",
+        "city": "Los Angeles, CA",
+        "departures": 63420,
+        "cancellation_rate_pct": 1.07,
+        "avg_dep_delay": 10.03,
+        "arrivals": 63409,
+        "completed_arrivals": 62625,
+        "avg_arr_delay": 3.34,
+        "arr_delayed_pct": 18.57,
+        "total_movements": 126829
+      },
+      {
+        "airport": "LAS",
+        "city": "Las Vegas, NV",
+        "departures": 61215,
+        "cancellation_rate_pct": 1.06,
+        "avg_dep_delay": 11.84,
+        "arrivals": 61198,
+        "completed_arrivals": 60455,
+        "avg_arr_delay": 5.71,
+        "arr_delayed_pct": 20.81,
+        "total_movements": 122413
+      },
+      {
+        "airport": "MCO",
+        "city": "Orlando, FL",
+        "departures": 54037,
+        "cancellation_rate_pct": 1.42,
+        "avg_dep_delay": 14.7,
+        "arrivals": 54003,
+        "completed_arrivals": 53002,
+        "avg_arr_delay": 8.35,
+        "arr_delayed_pct": 23.15,
+        "total_movements": 108040
+      },
+      {
+        "airport": "SEA",
+        "city": "Seattle, WA",
+        "departures": 53791,
+        "cancellation_rate_pct": 1.07,
+        "avg_dep_delay": 9.39,
+        "arrivals": 53802,
+        "completed_arrivals": 53045,
+        "avg_arr_delay": 3.11,
+        "arr_delayed_pct": 19.76,
+        "total_movements": 107593
+      },
+      {
+        "airport": "SFO",
+        "city": "San Francisco, CA",
+        "departures": 47992,
+        "cancellation_rate_pct": 1.01,
+        "avg_dep_delay": 9.74,
+        "arrivals": 47996,
+        "completed_arrivals": 47435,
+        "avg_arr_delay": 5.6,
+        "arr_delayed_pct": 22.77,
+        "total_movements": 95988
+      },
+      {
+        "airport": "DCA",
+        "city": "Washington, DC",
+        "departures": 47546,
+        "cancellation_rate_pct": 5.71,
+        "avg_dep_delay": 17.67,
+        "arrivals": 47562,
+        "completed_arrivals": 44586,
+        "avg_arr_delay": 15.09,
+        "arr_delayed_pct": 27.15,
+        "total_movements": 95108
+      },
+      {
+        "airport": "BOS",
+        "city": "Boston, MA",
+        "departures": 47334,
+        "cancellation_rate_pct": 2.39,
+        "avg_dep_delay": 12.55,
+        "arrivals": 47344,
+        "completed_arrivals": 46152,
+        "avg_arr_delay": 7.78,
+        "arr_delayed_pct": 22.44,
+        "total_movements": 94678
+      },
+      {
+        "airport": "LGA",
+        "city": "New York, NY",
+        "departures": 45517,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 14.93,
+        "arrivals": 45506,
+        "completed_arrivals": 43516,
+        "avg_arr_delay": 13.03,
+        "arr_delayed_pct": 26.14,
+        "total_movements": 91023
+      },
+      {
+        "airport": "EWR",
+        "city": "Newark, NJ",
+        "departures": 40532,
+        "cancellation_rate_pct": 3.79,
+        "avg_dep_delay": 16.92,
+        "arrivals": 40547,
+        "completed_arrivals": 38743,
+        "avg_arr_delay": 17.2,
+        "arr_delayed_pct": 27.11,
+        "total_movements": 81079
+      }
+    ],
+    "airports_highest_arr_delay": [
+      {
+        "airport": "SFB",
+        "city": "Sanford, FL",
+        "departures": 3530,
+        "cancellation_rate_pct": 0.51,
+        "avg_dep_delay": 19.17,
+        "arrivals": 3531,
+        "completed_arrivals": 3503,
+        "avg_arr_delay": 27.03,
+        "arr_delayed_pct": 37.31,
+        "total_movements": 7061
+      },
+      {
+        "airport": "PVU",
+        "city": "Provo, UT",
+        "departures": 1033,
+        "cancellation_rate_pct": 0.97,
+        "avg_dep_delay": 18.58,
+        "arrivals": 1034,
+        "completed_arrivals": 1012,
+        "avg_arr_delay": 26.0,
+        "arr_delayed_pct": 30.34,
+        "total_movements": 2067
+      },
+      {
+        "airport": "ASE",
+        "city": "Aspen, CO",
+        "departures": 2564,
+        "cancellation_rate_pct": 5.89,
+        "avg_dep_delay": 30.44,
+        "arrivals": 2557,
+        "completed_arrivals": 2360,
+        "avg_arr_delay": 20.45,
+        "arr_delayed_pct": 28.52,
+        "total_movements": 5121
+      },
+      {
+        "airport": "CAK",
+        "city": "Akron, OH",
+        "departures": 1396,
+        "cancellation_rate_pct": 2.58,
+        "avg_dep_delay": 17.65,
+        "arrivals": 1395,
+        "completed_arrivals": 1348,
+        "avg_arr_delay": 17.24,
+        "arr_delayed_pct": 28.04,
+        "total_movements": 2791
+      },
+      {
+        "airport": "EWR",
+        "city": "Newark, NJ",
+        "departures": 40532,
+        "cancellation_rate_pct": 3.79,
+        "avg_dep_delay": 16.92,
+        "arrivals": 40547,
+        "completed_arrivals": 38743,
+        "avg_arr_delay": 17.2,
+        "arr_delayed_pct": 27.11,
+        "total_movements": 81079
+      },
+      {
+        "airport": "TYS",
+        "city": "Knoxville, TN",
+        "departures": 4310,
+        "cancellation_rate_pct": 2.76,
+        "avg_dep_delay": 18.43,
+        "arrivals": 4310,
+        "completed_arrivals": 4181,
+        "avg_arr_delay": 16.79,
+        "arr_delayed_pct": 28.32,
+        "total_movements": 8620
+      },
+      {
+        "airport": "TVC",
+        "city": "Traverse City, MI",
+        "departures": 1732,
+        "cancellation_rate_pct": 3.29,
+        "avg_dep_delay": 17.1,
+        "arrivals": 1730,
+        "completed_arrivals": 1679,
+        "avg_arr_delay": 16.48,
+        "arr_delayed_pct": 28.35,
+        "total_movements": 3462
+      },
+      {
+        "airport": "DFW",
+        "city": "Dallas/Fort Worth, TX",
+        "departures": 104804,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 19.77,
+        "arrivals": 104808,
+        "completed_arrivals": 100010,
+        "avg_arr_delay": 15.82,
+        "arr_delayed_pct": 25.78,
+        "total_movements": 209612
+      },
+      {
+        "airport": "SBN",
+        "city": "South Bend, IN",
+        "departures": 2600,
+        "cancellation_rate_pct": 2.88,
+        "avg_dep_delay": 17.4,
+        "arrivals": 2600,
+        "completed_arrivals": 2526,
+        "avg_arr_delay": 15.52,
+        "arr_delayed_pct": 26.64,
+        "total_movements": 5200
+      },
+      {
+        "airport": "DCA",
+        "city": "Washington, DC",
+        "departures": 47546,
+        "cancellation_rate_pct": 5.71,
+        "avg_dep_delay": 17.67,
+        "arrivals": 47562,
+        "completed_arrivals": 44586,
+        "avg_arr_delay": 15.09,
+        "arr_delayed_pct": 27.15,
+        "total_movements": 95108
+      },
+      {
+        "airport": "ORD",
+        "city": "Chicago, IL",
+        "departures": 106985,
+        "cancellation_rate_pct": 2.9,
+        "avg_dep_delay": 17.93,
+        "arrivals": 107011,
+        "completed_arrivals": 103463,
+        "avg_arr_delay": 14.96,
+        "arr_delayed_pct": 25.98,
+        "total_movements": 213996
+      },
+      {
+        "airport": "DAY",
+        "city": "Dayton, OH",
+        "departures": 2605,
+        "cancellation_rate_pct": 2.99,
+        "avg_dep_delay": 16.59,
+        "arrivals": 2609,
+        "completed_arrivals": 2524,
+        "avg_arr_delay": 14.68,
+        "arr_delayed_pct": 26.94,
+        "total_movements": 5214
+      },
+      {
+        "airport": "SHV",
+        "city": "Shreveport, LA",
+        "departures": 1941,
+        "cancellation_rate_pct": 3.55,
+        "avg_dep_delay": 14.64,
+        "arrivals": 1942,
+        "completed_arrivals": 1861,
+        "avg_arr_delay": 14.63,
+        "arr_delayed_pct": 25.47,
+        "total_movements": 3883
+      },
+      {
+        "airport": "PHL",
+        "city": "Philadelphia, PA",
+        "departures": 31803,
+        "cancellation_rate_pct": 2.71,
+        "avg_dep_delay": 18.14,
+        "arrivals": 31795,
+        "completed_arrivals": 30833,
+        "avg_arr_delay": 14.59,
+        "arr_delayed_pct": 24.49,
+        "total_movements": 63598
+      },
+      {
+        "airport": "PIE",
+        "city": "St. Petersburg, FL",
+        "departures": 3144,
+        "cancellation_rate_pct": 0.25,
+        "avg_dep_delay": 8.73,
+        "arrivals": 3144,
+        "completed_arrivals": 3123,
+        "avg_arr_delay": 14.49,
+        "arr_delayed_pct": 29.01,
+        "total_movements": 6288
+      }
+    ],
+    "airports_highest_cancellation": [
+      {
+        "airport": "ASE",
+        "city": "Aspen, CO",
+        "departures": 2564,
+        "cancellation_rate_pct": 5.89,
+        "avg_dep_delay": 30.44,
+        "arrivals": 2557,
+        "completed_arrivals": 2360,
+        "avg_arr_delay": 20.45,
+        "arr_delayed_pct": 28.52,
+        "total_movements": 5121
+      },
+      {
+        "airport": "DCA",
+        "city": "Washington, DC",
+        "departures": 47546,
+        "cancellation_rate_pct": 5.71,
+        "avg_dep_delay": 17.67,
+        "arrivals": 47562,
+        "completed_arrivals": 44586,
+        "avg_arr_delay": 15.09,
+        "arr_delayed_pct": 27.15,
+        "total_movements": 95108
+      },
+      {
+        "airport": "GPT",
+        "city": "Gulfport/Biloxi, MS",
+        "departures": 1111,
+        "cancellation_rate_pct": 5.13,
+        "avg_dep_delay": 6.96,
+        "arrivals": 1110,
+        "completed_arrivals": 1054,
+        "avg_arr_delay": 3.59,
+        "arr_delayed_pct": 18.98,
+        "total_movements": 2221
+      },
+      {
+        "airport": "CAE",
+        "city": "Columbia, SC",
+        "departures": 1881,
+        "cancellation_rate_pct": 5.1,
+        "avg_dep_delay": 17.44,
+        "arrivals": 1885,
+        "completed_arrivals": 1801,
+        "avg_arr_delay": 12.21,
+        "arr_delayed_pct": 25.82,
+        "total_movements": 3766
+      },
+      {
+        "airport": "BTR",
+        "city": "Baton Rouge, LA",
+        "departures": 1609,
+        "cancellation_rate_pct": 4.97,
+        "avg_dep_delay": 15.72,
+        "arrivals": 1610,
+        "completed_arrivals": 1519,
+        "avg_arr_delay": 8.57,
+        "arr_delayed_pct": 22.98,
+        "total_movements": 3219
+      },
+      {
+        "airport": "BGR",
+        "city": "Bangor, ME",
+        "departures": 1071,
+        "cancellation_rate_pct": 4.67,
+        "avg_dep_delay": 17.28,
+        "arrivals": 1071,
+        "completed_arrivals": 1024,
+        "avg_arr_delay": 12.41,
+        "arr_delayed_pct": 23.73,
+        "total_movements": 2142
+      },
+      {
+        "airport": "BTV",
+        "city": "Burlington, VT",
+        "departures": 2124,
+        "cancellation_rate_pct": 4.19,
+        "avg_dep_delay": 22.04,
+        "arrivals": 2121,
+        "completed_arrivals": 2037,
+        "avg_arr_delay": 9.47,
+        "arr_delayed_pct": 22.97,
+        "total_movements": 4245
+      },
+      {
+        "airport": "ILM",
+        "city": "Wilmington, NC",
+        "departures": 2377,
+        "cancellation_rate_pct": 4.16,
+        "avg_dep_delay": 13.07,
+        "arrivals": 2375,
+        "completed_arrivals": 2276,
+        "avg_arr_delay": 10.47,
+        "arr_delayed_pct": 24.25,
+        "total_movements": 4752
+      },
+      {
+        "airport": "LGA",
+        "city": "New York, NY",
+        "departures": 45517,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 14.93,
+        "arrivals": 45506,
+        "completed_arrivals": 43516,
+        "avg_arr_delay": 13.03,
+        "arr_delayed_pct": 26.14,
+        "total_movements": 91023
+      },
+      {
+        "airport": "DFW",
+        "city": "Dallas/Fort Worth, TX",
+        "departures": 104804,
+        "cancellation_rate_pct": 4.03,
+        "avg_dep_delay": 19.77,
+        "arrivals": 104808,
+        "completed_arrivals": 100010,
+        "avg_arr_delay": 15.82,
+        "arr_delayed_pct": 25.78,
+        "total_movements": 209612
+      },
+      {
+        "airport": "TLH",
+        "city": "Tallahassee, FL",
+        "departures": 1462,
+        "cancellation_rate_pct": 3.97,
+        "avg_dep_delay": 11.59,
+        "arrivals": 1462,
+        "completed_arrivals": 1386,
+        "avg_arr_delay": 9.4,
+        "arr_delayed_pct": 22.37,
+        "total_movements": 2924
+      },
+      {
+        "airport": "PNS",
+        "city": "Pensacola, FL",
+        "departures": 4575,
+        "cancellation_rate_pct": 3.83,
+        "avg_dep_delay": 14.93,
+        "arrivals": 4576,
+        "completed_arrivals": 4405,
+        "avg_arr_delay": 10.27,
+        "arr_delayed_pct": 23.13,
+        "total_movements": 9151
+      },
+      {
+        "airport": "HSV",
+        "city": "Huntsville, AL",
+        "departures": 2751,
+        "cancellation_rate_pct": 3.82,
+        "avg_dep_delay": 19.08,
+        "arrivals": 2754,
+        "completed_arrivals": 2646,
+        "avg_arr_delay": 9.88,
+        "arr_delayed_pct": 24.3,
+        "total_movements": 5505
+      },
+      {
+        "airport": "PWM",
+        "city": "Portland, ME",
+        "departures": 3275,
+        "cancellation_rate_pct": 3.82,
+        "avg_dep_delay": 16.36,
+        "arrivals": 3270,
+        "completed_arrivals": 3143,
+        "avg_arr_delay": 10.68,
+        "arr_delayed_pct": 24.24,
+        "total_movements": 6545
+      },
+      {
+        "airport": "EWR",
+        "city": "Newark, NJ",
+        "departures": 40532,
+        "cancellation_rate_pct": 3.79,
+        "avg_dep_delay": 16.92,
+        "arrivals": 40547,
+        "completed_arrivals": 38743,
+        "avg_arr_delay": 17.2,
+        "arr_delayed_pct": 27.11,
+        "total_movements": 81079
+      }
+    ],
+    "routes_all": [
+      {
+        "route": "ORD-LGA",
+        "total_flights": 3874,
+        "avg_dep_delay": 21.97,
+        "avg_arr_delay": 18.65,
+        "cancellation_rate_pct": 3.61,
+        "delayed_pct": 29.75
+      },
+      {
+        "route": "LGA-ORD",
+        "total_flights": 3870,
+        "avg_dep_delay": 20.91,
+        "avg_arr_delay": 22.3,
+        "cancellation_rate_pct": 3.82,
+        "delayed_pct": 31.04
+      },
+      {
+        "route": "OGG-HNL",
+        "total_flights": 3587,
+        "avg_dep_delay": 3.01,
+        "avg_arr_delay": 1.69,
+        "cancellation_rate_pct": 1.73,
+        "delayed_pct": 10.73
+      },
+      {
+        "route": "HNL-OGG",
+        "total_flights": 3586,
+        "avg_dep_delay": 2.67,
+        "avg_arr_delay": 2.1,
+        "cancellation_rate_pct": 1.67,
+        "delayed_pct": 10.33
+      },
+      {
+        "route": "SFO-LAX",
+        "total_flights": 3569,
+        "avg_dep_delay": 9.84,
+        "avg_arr_delay": 4.87,
+        "cancellation_rate_pct": 0.81,
+        "delayed_pct": 19.62
+      },
+      {
+        "route": "LAX-SFO",
+        "total_flights": 3569,
+        "avg_dep_delay": 11.34,
+        "avg_arr_delay": 6.43,
+        "cancellation_rate_pct": 0.78,
+        "delayed_pct": 24.84
+      },
+      {
+        "route": "LAX-JFK",
+        "total_flights": 3407,
+        "avg_dep_delay": 14.42,
+        "avg_arr_delay": 0.98,
+        "cancellation_rate_pct": 1.35,
+        "delayed_pct": 19.11
+      },
+      {
+        "route": "JFK-LAX",
+        "total_flights": 3406,
+        "avg_dep_delay": 11.23,
+        "avg_arr_delay": 0.85,
+        "cancellation_rate_pct": 1.15,
+        "delayed_pct": 19.64
+      },
+      {
+        "route": "PHX-DEN",
+        "total_flights": 3101,
+        "avg_dep_delay": 13.96,
+        "avg_arr_delay": 9.95,
+        "cancellation_rate_pct": 1.35,
+        "delayed_pct": 24.47
+      },
+      {
+        "route": "DEN-PHX",
+        "total_flights": 3066,
+        "avg_dep_delay": 17.57,
+        "avg_arr_delay": 11.61,
+        "cancellation_rate_pct": 1.24,
+        "delayed_pct": 27.12
+      },
+      {
+        "route": "BOS-DCA",
+        "total_flights": 3030,
+        "avg_dep_delay": 10.74,
+        "avg_arr_delay": 7.09,
+        "cancellation_rate_pct": 5.35,
+        "delayed_pct": 21.93
+      },
+      {
+        "route": "DCA-BOS",
+        "total_flights": 3025,
+        "avg_dep_delay": 14.17,
+        "avg_arr_delay": 7.97,
+        "cancellation_rate_pct": 5.09,
+        "delayed_pct": 22.17
+      },
+      {
+        "route": "LAS-LAX",
+        "total_flights": 2949,
+        "avg_dep_delay": 10.66,
+        "avg_arr_delay": 4.58,
+        "cancellation_rate_pct": 0.88,
+        "delayed_pct": 20.6
+      },
+      {
+        "route": "LAX-LAS",
+        "total_flights": 2940,
+        "avg_dep_delay": 12.91,
+        "avg_arr_delay": 8.36,
+        "cancellation_rate_pct": 0.92,
+        "delayed_pct": 22.73
+      },
+      {
+        "route": "ATL-MCO",
+        "total_flights": 2746,
+        "avg_dep_delay": 21.28,
+        "avg_arr_delay": 19.72,
+        "cancellation_rate_pct": 2.11,
+        "delayed_pct": 30.8
+      },
+      {
+        "route": "MCO-ATL",
+        "total_flights": 2732,
+        "avg_dep_delay": 19.01,
+        "avg_arr_delay": 13.0,
+        "cancellation_rate_pct": 1.98,
+        "delayed_pct": 24.71
+      },
+      {
+        "route": "LIH-HNL",
+        "total_flights": 2717,
+        "avg_dep_delay": 3.28,
+        "avg_arr_delay": 2.51,
+        "cancellation_rate_pct": 1.91,
+        "delayed_pct": 13.25
+      },
+      {
+        "route": "HNL-LIH",
+        "total_flights": 2716,
+        "avg_dep_delay": 3.1,
+        "avg_arr_delay": 3.08,
+        "cancellation_rate_pct": 1.8,
+        "delayed_pct": 11.33
+      },
+      {
+        "route": "DEN-LAX",
+        "total_flights": 2606,
+        "avg_dep_delay": 13.22,
+        "avg_arr_delay": 4.89,
+        "cancellation_rate_pct": 1.11,
+        "delayed_pct": 21.51
+      },
+      {
+        "route": "LAX-DEN",
+        "total_flights": 2605,
+        "avg_dep_delay": 9.28,
+        "avg_arr_delay": 4.02,
+        "cancellation_rate_pct": 0.92,
+        "delayed_pct": 18.34
+      },
+      {
+        "route": "LAX-PHX",
+        "total_flights": 2569,
+        "avg_dep_delay": 9.64,
+        "avg_arr_delay": 4.45,
+        "cancellation_rate_pct": 1.44,
+        "delayed_pct": 17.06
+      },
+      {
+        "route": "PHX-LAX",
+        "total_flights": 2566,
+        "avg_dep_delay": 7.5,
+        "avg_arr_delay": 1.3,
+        "cancellation_rate_pct": 1.09,
+        "delayed_pct": 14.98
+      },
+      {
+        "route": "SLC-DEN",
+        "total_flights": 2560,
+        "avg_dep_delay": 12.71,
+        "avg_arr_delay": 10.4,
+        "cancellation_rate_pct": 0.94,
+        "delayed_pct": 26.0
+      },
+      {
+        "route": "DEN-SLC",
+        "total_flights": 2557,
+        "avg_dep_delay": 16.21,
+        "avg_arr_delay": 10.34,
+        "cancellation_rate_pct": 1.06,
+        "delayed_pct": 26.19
+      },
+      {
+        "route": "ATL-LGA",
+        "total_flights": 2534,
+        "avg_dep_delay": 20.45,
+        "avg_arr_delay": 17.73,
+        "cancellation_rate_pct": 3.24,
+        "delayed_pct": 30.53
+      },
+      {
+        "route": "LGA-ATL",
+        "total_flights": 2533,
+        "avg_dep_delay": 16.77,
+        "avg_arr_delay": 12.21,
+        "cancellation_rate_pct": 3.24,
+        "delayed_pct": 25.96
+      },
+      {
+        "route": "KOA-HNL",
+        "total_flights": 2519,
+        "avg_dep_delay": 3.55,
+        "avg_arr_delay": 3.06,
+        "cancellation_rate_pct": 1.71,
+        "delayed_pct": 12.0
+      },
+      {
+        "route": "HNL-KOA",
+        "total_flights": 2518,
+        "avg_dep_delay": 2.85,
+        "avg_arr_delay": 2.66,
+        "cancellation_rate_pct": 1.59,
+        "delayed_pct": 10.7
+      },
+      {
+        "route": "PHX-SEA",
+        "total_flights": 2479,
+        "avg_dep_delay": 6.24,
+        "avg_arr_delay": 0.05,
+        "cancellation_rate_pct": 0.36,
+        "delayed_pct": 16.19
+      },
+      {
+        "route": "SEA-PHX",
+        "total_flights": 2478,
+        "avg_dep_delay": 8.8,
+        "avg_arr_delay": 4.12,
+        "cancellation_rate_pct": 0.52,
+        "delayed_pct": 20.72
+      },
+      {
+        "route": "LAX-SEA",
+        "total_flights": 2464,
+        "avg_dep_delay": 5.37,
+        "avg_arr_delay": -2.93,
+        "cancellation_rate_pct": 0.81,
+        "delayed_pct": 13.68
+      },
+      {
+        "route": "SEA-LAX",
+        "total_flights": 2457,
+        "avg_dep_delay": 5.86,
+        "avg_arr_delay": -1.26,
+        "cancellation_rate_pct": 0.77,
+        "delayed_pct": 14.59
+      },
+      {
+        "route": "LAS-DEN",
+        "total_flights": 2450,
+        "avg_dep_delay": 14.14,
+        "avg_arr_delay": 9.05,
+        "cancellation_rate_pct": 1.39,
+        "delayed_pct": 24.43
+      },
+      {
+        "route": "DEN-LAS",
+        "total_flights": 2446,
+        "avg_dep_delay": 17.61,
+        "avg_arr_delay": 11.65,
+        "cancellation_rate_pct": 0.94,
+        "delayed_pct": 26.63
+      },
+      {
+        "route": "LGA-BOS",
+        "total_flights": 2386,
+        "avg_dep_delay": 9.72,
+        "avg_arr_delay": 4.2,
+        "cancellation_rate_pct": 4.48,
+        "delayed_pct": 21.17
+      },
+      {
+        "route": "BOS-LGA",
+        "total_flights": 2380,
+        "avg_dep_delay": 9.46,
+        "avg_arr_delay": 3.76,
+        "cancellation_rate_pct": 4.66,
+        "delayed_pct": 20.67
+      },
+      {
+        "route": "BOS-ORD",
+        "total_flights": 2345,
+        "avg_dep_delay": 13.96,
+        "avg_arr_delay": 11.39,
+        "cancellation_rate_pct": 2.56,
+        "delayed_pct": 24.65
+      },
+      {
+        "route": "ORD-BOS",
+        "total_flights": 2341,
+        "avg_dep_delay": 17.25,
+        "avg_arr_delay": 9.2,
+        "cancellation_rate_pct": 2.56,
+        "delayed_pct": 24.81
+      },
+      {
+        "route": "ORD-LAX",
+        "total_flights": 2340,
+        "avg_dep_delay": 16.67,
+        "avg_arr_delay": 5.82,
+        "cancellation_rate_pct": 2.18,
+        "delayed_pct": 22.31
+      },
+      {
+        "route": "LAS-SAN",
+        "total_flights": 2337,
+        "avg_dep_delay": 14.38,
+        "avg_arr_delay": 12.86,
+        "cancellation_rate_pct": 2.01,
+        "delayed_pct": 30.09
+      },
+      {
+        "route": "SAN-LAS",
+        "total_flights": 2336,
+        "avg_dep_delay": 14.99,
+        "avg_arr_delay": 9.62,
+        "cancellation_rate_pct": 1.97,
+        "delayed_pct": 23.69
+      },
+      {
+        "route": "LAX-ORD",
+        "total_flights": 2335,
+        "avg_dep_delay": 14.05,
+        "avg_arr_delay": 6.08,
+        "cancellation_rate_pct": 2.23,
+        "delayed_pct": 20.04
+      },
+      {
+        "route": "DFW-LGA",
+        "total_flights": 2317,
+        "avg_dep_delay": 21.06,
+        "avg_arr_delay": 17.4,
+        "cancellation_rate_pct": 4.32,
+        "delayed_pct": 30.73
+      },
+      {
+        "route": "LGA-DFW",
+        "total_flights": 2317,
+        "avg_dep_delay": 21.43,
+        "avg_arr_delay": 17.62,
+        "cancellation_rate_pct": 4.45,
+        "delayed_pct": 32.01
+      },
+      {
+        "route": "ATL-DCA",
+        "total_flights": 2296,
+        "avg_dep_delay": 19.78,
+        "avg_arr_delay": 19.24,
+        "cancellation_rate_pct": 5.49,
+        "delayed_pct": 32.06
+      },
+      {
+        "route": "DCA-ATL",
+        "total_flights": 2293,
+        "avg_dep_delay": 21.92,
+        "avg_arr_delay": 14.08,
+        "cancellation_rate_pct": 5.89,
+        "delayed_pct": 23.91
+      },
+      {
+        "route": "EWR-MCO",
+        "total_flights": 2290,
+        "avg_dep_delay": 14.58,
+        "avg_arr_delay": 10.28,
+        "cancellation_rate_pct": 3.28,
+        "delayed_pct": 24.35
+      },
+      {
+        "route": "MCO-EWR",
+        "total_flights": 2286,
+        "avg_dep_delay": 29.42,
+        "avg_arr_delay": 25.21,
+        "cancellation_rate_pct": 3.11,
+        "delayed_pct": 29.63
+      },
+      {
+        "route": "DFW-ORD",
+        "total_flights": 2276,
+        "avg_dep_delay": 23.95,
+        "avg_arr_delay": 18.57,
+        "cancellation_rate_pct": 4.39,
+        "delayed_pct": 30.71
+      },
+      {
+        "route": "SFO-SEA",
+        "total_flights": 2270,
+        "avg_dep_delay": 7.21,
+        "avg_arr_delay": 2.47,
+        "cancellation_rate_pct": 1.28,
+        "delayed_pct": 20.88
+      },
+      {
+        "route": "ORD-DFW",
+        "total_flights": 2269,
+        "avg_dep_delay": 23.34,
+        "avg_arr_delay": 16.01,
+        "cancellation_rate_pct": 4.41,
+        "delayed_pct": 28.54
+      },
+      {
+        "route": "SEA-SFO",
+        "total_flights": 2268,
+        "avg_dep_delay": 10.36,
+        "avg_arr_delay": 4.5,
+        "cancellation_rate_pct": 1.28,
+        "delayed_pct": 23.28
+      },
+      {
+        "route": "DCA-ORD",
+        "total_flights": 2256,
+        "avg_dep_delay": 17.95,
+        "avg_arr_delay": 15.38,
+        "cancellation_rate_pct": 4.74,
+        "delayed_pct": 23.65
+      },
+      {
+        "route": "ORD-DCA",
+        "total_flights": 2254,
+        "avg_dep_delay": 21.59,
+        "avg_arr_delay": 18.19,
+        "cancellation_rate_pct": 4.26,
+        "delayed_pct": 27.33
+      },
+      {
+        "route": "ATL-FLL",
+        "total_flights": 2246,
+        "avg_dep_delay": 18.02,
+        "avg_arr_delay": 15.47,
+        "cancellation_rate_pct": 2.58,
+        "delayed_pct": 29.89
+      },
+      {
+        "route": "FLL-ATL",
+        "total_flights": 2245,
+        "avg_dep_delay": 21.5,
+        "avg_arr_delay": 14.75,
+        "cancellation_rate_pct": 2.72,
+        "delayed_pct": 25.16
+      },
+      {
+        "route": "DFW-LAX",
+        "total_flights": 2241,
+        "avg_dep_delay": 21.06,
+        "avg_arr_delay": 13.64,
+        "cancellation_rate_pct": 2.54,
+        "delayed_pct": 28.19
+      },
+      {
+        "route": "LAX-DFW",
+        "total_flights": 2239,
+        "avg_dep_delay": 20.83,
+        "avg_arr_delay": 17.17,
+        "cancellation_rate_pct": 2.81,
+        "delayed_pct": 26.91
+      },
+      {
+        "route": "DFW-ATL",
+        "total_flights": 2222,
+        "avg_dep_delay": 20.05,
+        "avg_arr_delay": 14.06,
+        "cancellation_rate_pct": 4.14,
+        "delayed_pct": 26.2
+      },
+      {
+        "route": "ANC-SEA",
+        "total_flights": 2220,
+        "avg_dep_delay": 5.58,
+        "avg_arr_delay": -1.52,
+        "cancellation_rate_pct": 1.49,
+        "delayed_pct": 16.6
+      },
+      {
+        "route": "ATL-DFW",
+        "total_flights": 2219,
+        "avg_dep_delay": 20.71,
+        "avg_arr_delay": 20.06,
+        "cancellation_rate_pct": 4.1,
+        "delayed_pct": 30.69
+      },
+      {
+        "route": "SEA-ANC",
+        "total_flights": 2218,
+        "avg_dep_delay": 9.83,
+        "avg_arr_delay": 7.33,
+        "cancellation_rate_pct": 1.22,
+        "delayed_pct": 27.23
+      },
+      {
+        "route": "JFK-SFO",
+        "total_flights": 2207,
+        "avg_dep_delay": 10.33,
+        "avg_arr_delay": -1.63,
+        "cancellation_rate_pct": 1.22,
+        "delayed_pct": 19.15
+      },
+      {
+        "route": "SFO-JFK",
+        "total_flights": 2205,
+        "avg_dep_delay": 10.33,
+        "avg_arr_delay": -0.12,
+        "cancellation_rate_pct": 1.41,
+        "delayed_pct": 18.13
+      },
+      {
+        "route": "SAN-SFO",
+        "total_flights": 2197,
+        "avg_dep_delay": 14.42,
+        "avg_arr_delay": 10.53,
+        "cancellation_rate_pct": 1.14,
+        "delayed_pct": 27.72
+      },
+      {
+        "route": "SFO-SAN",
+        "total_flights": 2196,
+        "avg_dep_delay": 11.99,
+        "avg_arr_delay": 11.13,
+        "cancellation_rate_pct": 1.23,
+        "delayed_pct": 27.11
+      },
+      {
+        "route": "LAS-PHX",
+        "total_flights": 2171,
+        "avg_dep_delay": 12.92,
+        "avg_arr_delay": 5.41,
+        "cancellation_rate_pct": 1.38,
+        "delayed_pct": 20.51
+      },
+      {
+        "route": "PHX-LAS",
+        "total_flights": 2168,
+        "avg_dep_delay": 12.33,
+        "avg_arr_delay": 6.77,
+        "cancellation_rate_pct": 1.57,
+        "delayed_pct": 21.49
+      },
+      {
+        "route": "HNL-ITO",
+        "total_flights": 2160,
+        "avg_dep_delay": 3.5,
+        "avg_arr_delay": 2.55,
+        "cancellation_rate_pct": 1.53,
+        "delayed_pct": 10.68
+      },
+      {
+        "route": "ITO-HNL",
+        "total_flights": 2157,
+        "avg_dep_delay": 3.15,
+        "avg_arr_delay": 2.01,
+        "cancellation_rate_pct": 1.58,
+        "delayed_pct": 11.64
+      },
+      {
+        "route": "MIA-ATL",
+        "total_flights": 2122,
+        "avg_dep_delay": 23.5,
+        "avg_arr_delay": 17.82,
+        "cancellation_rate_pct": 2.26,
+        "delayed_pct": 28.85
+      },
+      {
+        "route": "ATL-MIA",
+        "total_flights": 2121,
+        "avg_dep_delay": 21.19,
+        "avg_arr_delay": 19.79,
+        "cancellation_rate_pct": 2.17,
+        "delayed_pct": 29.87
+      },
+      {
+        "route": "MCO-SJU",
+        "total_flights": 2113,
+        "avg_dep_delay": 14.11,
+        "avg_arr_delay": 9.3,
+        "cancellation_rate_pct": 0.66,
+        "delayed_pct": 22.74
+      },
+      {
+        "route": "SJU-MCO",
+        "total_flights": 2109,
+        "avg_dep_delay": 16.26,
+        "avg_arr_delay": 7.06,
+        "cancellation_rate_pct": 0.66,
+        "delayed_pct": 18.37
+      },
+      {
+        "route": "SEA-DEN",
+        "total_flights": 2065,
+        "avg_dep_delay": 12.67,
+        "avg_arr_delay": 9.56,
+        "cancellation_rate_pct": 1.07,
+        "delayed_pct": 24.25
+      },
+      {
+        "route": "DEN-SEA",
+        "total_flights": 2064,
+        "avg_dep_delay": 17.34,
+        "avg_arr_delay": 10.34,
+        "cancellation_rate_pct": 1.02,
+        "delayed_pct": 25.51
+      },
+      {
+        "route": "ATL-TPA",
+        "total_flights": 2061,
+        "avg_dep_delay": 20.57,
+        "avg_arr_delay": 18.78,
+        "cancellation_rate_pct": 2.67,
+        "delayed_pct": 31.35
+      },
+      {
+        "route": "TPA-ATL",
+        "total_flights": 2054,
+        "avg_dep_delay": 16.4,
+        "avg_arr_delay": 12.47,
+        "cancellation_rate_pct": 2.39,
+        "delayed_pct": 24.92
+      },
+      {
+        "route": "ATL-EWR",
+        "total_flights": 2050,
+        "avg_dep_delay": 29.29,
+        "avg_arr_delay": 29.42,
+        "cancellation_rate_pct": 4.63,
+        "delayed_pct": 37.33
+      },
+      {
+        "route": "EWR-ATL",
+        "total_flights": 2049,
+        "avg_dep_delay": 25.27,
+        "avg_arr_delay": 20.46,
+        "cancellation_rate_pct": 4.49,
+        "delayed_pct": 31.3
+      },
+      {
+        "route": "LGA-MIA",
+        "total_flights": 2047,
+        "avg_dep_delay": 19.87,
+        "avg_arr_delay": 14.88,
+        "cancellation_rate_pct": 3.18,
+        "delayed_pct": 28.17
+      },
+      {
+        "route": "MIA-LGA",
+        "total_flights": 2032,
+        "avg_dep_delay": 20.73,
+        "avg_arr_delay": 16.58,
+        "cancellation_rate_pct": 3.2,
+        "delayed_pct": 31.24
+      },
+      {
+        "route": "ORD-ATL",
+        "total_flights": 2027,
+        "avg_dep_delay": 19.49,
+        "avg_arr_delay": 13.22,
+        "cancellation_rate_pct": 3.6,
+        "delayed_pct": 25.61
+      },
+      {
+        "route": "ATL-ORD",
+        "total_flights": 2027,
+        "avg_dep_delay": 18.54,
+        "avg_arr_delay": 18.27,
+        "cancellation_rate_pct": 3.65,
+        "delayed_pct": 28.57
+      },
+      {
+        "route": "MSP-ORD",
+        "total_flights": 2026,
+        "avg_dep_delay": 17.9,
+        "avg_arr_delay": 16.06,
+        "cancellation_rate_pct": 1.92,
+        "delayed_pct": 26.32
+      },
+      {
+        "route": "ORD-MSP",
+        "total_flights": 2025,
+        "avg_dep_delay": 17.85,
+        "avg_arr_delay": 13.77,
+        "cancellation_rate_pct": 1.98,
+        "delayed_pct": 27.16
+      },
+      {
+        "route": "ORD-EWR",
+        "total_flights": 2022,
+        "avg_dep_delay": 32.9,
+        "avg_arr_delay": 26.29,
+        "cancellation_rate_pct": 3.81,
+        "delayed_pct": 33.37
+      },
+      {
+        "route": "EWR-ORD",
+        "total_flights": 2021,
+        "avg_dep_delay": 17.52,
+        "avg_arr_delay": 17.3,
+        "cancellation_rate_pct": 3.86,
+        "delayed_pct": 30.88
+      },
+      {
+        "route": "SFO-LAS",
+        "total_flights": 2017,
+        "avg_dep_delay": 10.59,
+        "avg_arr_delay": 7.63,
+        "cancellation_rate_pct": 0.84,
+        "delayed_pct": 21.63
+      },
+      {
+        "route": "LAS-SFO",
+        "total_flights": 2016,
+        "avg_dep_delay": 12.24,
+        "avg_arr_delay": 8.44,
+        "cancellation_rate_pct": 0.89,
+        "delayed_pct": 28.59
+      },
+      {
+        "route": "DFW-DEN",
+        "total_flights": 2000,
+        "avg_dep_delay": 24.39,
+        "avg_arr_delay": 21.93,
+        "cancellation_rate_pct": 3.7,
+        "delayed_pct": 31.68
+      },
+      {
+        "route": "DEN-DFW",
+        "total_flights": 1998,
+        "avg_dep_delay": 22.21,
+        "avg_arr_delay": 18.73,
+        "cancellation_rate_pct": 3.05,
+        "delayed_pct": 29.26
+      },
+      {
+        "route": "ORD-DEN",
+        "total_flights": 1967,
+        "avg_dep_delay": 18.66,
+        "avg_arr_delay": 13.09,
+        "cancellation_rate_pct": 1.93,
+        "delayed_pct": 26.2
+      },
+      {
+        "route": "ORD-DTW",
+        "total_flights": 1965,
+        "avg_dep_delay": 17.71,
+        "avg_arr_delay": 12.32,
+        "cancellation_rate_pct": 3.61,
+        "delayed_pct": 24.97
+      },
+      {
+        "route": "DTW-ORD",
+        "total_flights": 1963,
+        "avg_dep_delay": 15.26,
+        "avg_arr_delay": 14.91,
+        "cancellation_rate_pct": 3.21,
+        "delayed_pct": 25.63
+      },
+      {
+        "route": "DEN-ORD",
+        "total_flights": 1960,
+        "avg_dep_delay": 26.27,
+        "avg_arr_delay": 22.58,
+        "cancellation_rate_pct": 1.73,
+        "delayed_pct": 31.74
+      },
+      {
+        "route": "LAS-SEA",
+        "total_flights": 1956,
+        "avg_dep_delay": 9.5,
+        "avg_arr_delay": 1.6,
+        "cancellation_rate_pct": 0.72,
+        "delayed_pct": 17.84
+      },
+      {
+        "route": "SEA-LAS",
+        "total_flights": 1956,
+        "avg_dep_delay": 8.07,
+        "avg_arr_delay": 4.2,
+        "cancellation_rate_pct": 0.61,
+        "delayed_pct": 21.11
+      },
+      {
+        "route": "IAH-DFW",
+        "total_flights": 1937,
+        "avg_dep_delay": 26.1,
+        "avg_arr_delay": 21.8,
+        "cancellation_rate_pct": 5.63,
+        "delayed_pct": 27.07
+      },
+      {
+        "route": "DFW-IAH",
+        "total_flights": 1931,
+        "avg_dep_delay": 19.87,
+        "avg_arr_delay": 18.79,
+        "cancellation_rate_pct": 5.9,
+        "delayed_pct": 29.04
+      }
+    ],
+    "routes_highest_avg_delay": [
+      {
+        "route": "DFW-HNL",
+        "total_flights": 207,
+        "avg_dep_delay": 54.54,
+        "avg_arr_delay": 42.91,
+        "cancellation_rate_pct": 1.45,
+        "delayed_pct": 31.37
+      },
+      {
+        "route": "AUS-PHL",
+        "total_flights": 384,
+        "avg_dep_delay": 48.04,
+        "avg_arr_delay": 42.16,
+        "cancellation_rate_pct": 2.6,
+        "delayed_pct": 28.15
+      },
+      {
+        "route": "MYR-DCA",
+        "total_flights": 228,
+        "avg_dep_delay": 39.92,
+        "avg_arr_delay": 40.89,
+        "cancellation_rate_pct": 7.02,
+        "delayed_pct": 33.18
+      },
+      {
+        "route": "JAC-DFW",
+        "total_flights": 225,
+        "avg_dep_delay": 39.11,
+        "avg_arr_delay": 38.94,
+        "cancellation_rate_pct": 3.11,
+        "delayed_pct": 33.49
+      },
+      {
+        "route": "IAH-VCT",
+        "total_flights": 218,
+        "avg_dep_delay": 43.53,
+        "avg_arr_delay": 38.37,
+        "cancellation_rate_pct": 3.21,
+        "delayed_pct": 23.7
+      },
+      {
+        "route": "DCA-CVG",
+        "total_flights": 336,
+        "avg_dep_delay": 33.82,
+        "avg_arr_delay": 37.07,
+        "cancellation_rate_pct": 6.25,
+        "delayed_pct": 43.63
+      },
+      {
+        "route": "CVG-DCA",
+        "total_flights": 335,
+        "avg_dep_delay": 36.01,
+        "avg_arr_delay": 36.31,
+        "cancellation_rate_pct": 6.57,
+        "delayed_pct": 37.3
+      },
+      {
+        "route": "BZN-ORD",
+        "total_flights": 286,
+        "avg_dep_delay": 36.72,
+        "avg_arr_delay": 36.25,
+        "cancellation_rate_pct": 1.05,
+        "delayed_pct": 31.21
+      },
+      {
+        "route": "CHS-LGA",
+        "total_flights": 369,
+        "avg_dep_delay": 38.16,
+        "avg_arr_delay": 36.06,
+        "cancellation_rate_pct": 3.25,
+        "delayed_pct": 32.49
+      },
+      {
+        "route": "BZN-DFW",
+        "total_flights": 214,
+        "avg_dep_delay": 38.41,
+        "avg_arr_delay": 36.02,
+        "cancellation_rate_pct": 1.4,
+        "delayed_pct": 34.45
+      },
+      {
+        "route": "PNS-DFW",
+        "total_flights": 587,
+        "avg_dep_delay": 38.09,
+        "avg_arr_delay": 35.91,
+        "cancellation_rate_pct": 4.94,
+        "delayed_pct": 35.84
+      },
+      {
+        "route": "BTV-DCA",
+        "total_flights": 440,
+        "avg_dep_delay": 35.44,
+        "avg_arr_delay": 34.82,
+        "cancellation_rate_pct": 7.5,
+        "delayed_pct": 30.12
+      },
+      {
+        "route": "DDC-DEN",
+        "total_flights": 208,
+        "avg_dep_delay": 34.63,
+        "avg_arr_delay": 34.45,
+        "cancellation_rate_pct": 3.37,
+        "delayed_pct": 23.38
+      },
+      {
+        "route": "PNS-DCA",
+        "total_flights": 304,
+        "avg_dep_delay": 38.48,
+        "avg_arr_delay": 34.35,
+        "cancellation_rate_pct": 9.54,
+        "delayed_pct": 24.54
+      },
+      {
+        "route": "ILM-DCA",
+        "total_flights": 277,
+        "avg_dep_delay": 32.62,
+        "avg_arr_delay": 32.7,
+        "cancellation_rate_pct": 9.03,
+        "delayed_pct": 32.8
+      }
+    ],
+    "routes_most_frequently_delayed": [
+      {
+        "route": "DCA-CVG",
+        "total_flights": 336,
+        "avg_dep_delay": 33.82,
+        "avg_arr_delay": 37.07,
+        "cancellation_rate_pct": 6.25,
+        "delayed_pct": 43.63
+      },
+      {
+        "route": "ASE-ORD",
+        "total_flights": 258,
+        "avg_dep_delay": 33.49,
+        "avg_arr_delay": 28.48,
+        "cancellation_rate_pct": 6.98,
+        "delayed_pct": 42.26
+      },
+      {
+        "route": "DFW-FAT",
+        "total_flights": 455,
+        "avg_dep_delay": 32.31,
+        "avg_arr_delay": 25.67,
+        "cancellation_rate_pct": 2.64,
+        "delayed_pct": 41.53
+      },
+      {
+        "route": "DEN-RIC",
+        "total_flights": 223,
+        "avg_dep_delay": 30.03,
+        "avg_arr_delay": 29.07,
+        "cancellation_rate_pct": 0.45,
+        "delayed_pct": 40.72
+      },
+      {
+        "route": "BWI-SEA",
+        "total_flights": 207,
+        "avg_dep_delay": 17.93,
+        "avg_arr_delay": 17.3,
+        "cancellation_rate_pct": 0.48,
+        "delayed_pct": 40.0
+      },
+      {
+        "route": "DCA-BUF",
+        "total_flights": 434,
+        "avg_dep_delay": 24.64,
+        "avg_arr_delay": 24.13,
+        "cancellation_rate_pct": 7.83,
+        "delayed_pct": 39.35
+      },
+      {
+        "route": "ORD-ASE",
+        "total_flights": 257,
+        "avg_dep_delay": 28.56,
+        "avg_arr_delay": 22.24,
+        "cancellation_rate_pct": 1.95,
+        "delayed_pct": 39.32
+      },
+      {
+        "route": "EGE-DFW",
+        "total_flights": 294,
+        "avg_dep_delay": 30.0,
+        "avg_arr_delay": 29.99,
+        "cancellation_rate_pct": 3.06,
+        "delayed_pct": 38.65
+      },
+      {
+        "route": "BUF-DCA",
+        "total_flights": 434,
+        "avg_dep_delay": 26.42,
+        "avg_arr_delay": 28.29,
+        "cancellation_rate_pct": 8.76,
+        "delayed_pct": 38.13
+      },
+      {
+        "route": "PHL-CVG",
+        "total_flights": 331,
+        "avg_dep_delay": 23.58,
+        "avg_arr_delay": 27.4,
+        "cancellation_rate_pct": 3.02,
+        "delayed_pct": 38.13
+      },
+      {
+        "route": "SFB-TYS",
+        "total_flights": 215,
+        "avg_dep_delay": 27.68,
+        "avg_arr_delay": 30.8,
+        "cancellation_rate_pct": 0.0,
+        "delayed_pct": 38.03
+      },
+      {
+        "route": "DEN-ORF",
+        "total_flights": 214,
+        "avg_dep_delay": 20.54,
+        "avg_arr_delay": 19.04,
+        "cancellation_rate_pct": 0.93,
+        "delayed_pct": 37.74
+      },
+      {
+        "route": "HSV-DCA",
+        "total_flights": 432,
+        "avg_dep_delay": 34.01,
+        "avg_arr_delay": 31.28,
+        "cancellation_rate_pct": 7.64,
+        "delayed_pct": 37.72
+      },
+      {
+        "route": "IAD-EWR",
+        "total_flights": 499,
+        "avg_dep_delay": 30.02,
+        "avg_arr_delay": 32.46,
+        "cancellation_rate_pct": 3.41,
+        "delayed_pct": 37.71
+      },
+      {
+        "route": "DFW-EGE",
+        "total_flights": 292,
+        "avg_dep_delay": 32.58,
+        "avg_arr_delay": 29.16,
+        "cancellation_rate_pct": 2.74,
+        "delayed_pct": 37.59
+      }
+    ],
+    "carrier_route_worst": [
+      {
+        "carrier_route": "F9_ATL_PHL",
+        "total_flights": 284,
+        "avg_dep_delay": 55.17,
+        "avg_arr_delay": 52.04,
+        "cancellation_rate_pct": 4.93,
+        "delayed_pct": 52.96
+      },
+      {
+        "carrier_route": "OH_DCA_CVG",
+        "total_flights": 307,
+        "avg_dep_delay": 37.22,
+        "avg_arr_delay": 41.63,
+        "cancellation_rate_pct": 6.84,
+        "delayed_pct": 47.02
+      },
+      {
+        "carrier_route": "HA_SEA_HNL",
+        "total_flights": 354,
+        "avg_dep_delay": 37.81,
+        "avg_arr_delay": 33.93,
+        "cancellation_rate_pct": 0.85,
+        "delayed_pct": 46.29
+      },
+      {
+        "carrier_route": "F9_PHL_SJU",
+        "total_flights": 267,
+        "avg_dep_delay": 28.02,
+        "avg_arr_delay": 33.65,
+        "cancellation_rate_pct": 3.75,
+        "delayed_pct": 46.09
+      },
+      {
+        "carrier_route": "F9_ATL_BWI",
+        "total_flights": 225,
+        "avg_dep_delay": 33.03,
+        "avg_arr_delay": 30.07,
+        "cancellation_rate_pct": 3.11,
+        "delayed_pct": 45.37
+      },
+      {
+        "carrier_route": "F9_PHL_ATL",
+        "total_flights": 283,
+        "avg_dep_delay": 33.71,
+        "avg_arr_delay": 30.7,
+        "cancellation_rate_pct": 5.3,
+        "delayed_pct": 45.32
+      },
+      {
+        "carrier_route": "F9_ATL_DFW",
+        "total_flights": 218,
+        "avg_dep_delay": 39.7,
+        "avg_arr_delay": 37.24,
+        "cancellation_rate_pct": 6.42,
+        "delayed_pct": 45.1
+      },
+      {
+        "carrier_route": "F9_JFK_SJU",
+        "total_flights": 212,
+        "avg_dep_delay": 20.89,
+        "avg_arr_delay": 27.95,
+        "cancellation_rate_pct": 0.0,
+        "delayed_pct": 45.02
+      },
+      {
+        "carrier_route": "F9_SJU_PHL",
+        "total_flights": 267,
+        "avg_dep_delay": 53.16,
+        "avg_arr_delay": 53.42,
+        "cancellation_rate_pct": 3.75,
+        "delayed_pct": 44.88
+      },
+      {
+        "carrier_route": "B6_FLL_EWR",
+        "total_flights": 366,
+        "avg_dep_delay": 31.72,
+        "avg_arr_delay": 27.32,
+        "cancellation_rate_pct": 5.74,
+        "delayed_pct": 43.73
+      },
+      {
+        "carrier_route": "OH_BUF_DCA",
+        "total_flights": 343,
+        "avg_dep_delay": 31.44,
+        "avg_arr_delay": 34.59,
+        "cancellation_rate_pct": 10.2,
+        "delayed_pct": 42.86
+      },
+      {
+        "carrier_route": "OO_ASE_ORD",
+        "total_flights": 258,
+        "avg_dep_delay": 33.49,
+        "avg_arr_delay": 28.48,
+        "cancellation_rate_pct": 6.98,
+        "delayed_pct": 42.26
+      },
+      {
+        "carrier_route": "F9_DFW_ATL",
+        "total_flights": 219,
+        "avg_dep_delay": 23.43,
+        "avg_arr_delay": 24.65,
+        "cancellation_rate_pct": 6.85,
+        "delayed_pct": 42.16
+      },
+      {
+        "carrier_route": "HA_HNL_SFO",
+        "total_flights": 200,
+        "avg_dep_delay": 21.55,
+        "avg_arr_delay": 23.51,
+        "cancellation_rate_pct": 1.5,
+        "delayed_pct": 42.05
+      },
+      {
+        "carrier_route": "OH_DCA_BNA",
+        "total_flights": 327,
+        "avg_dep_delay": 19.34,
+        "avg_arr_delay": 28.09,
+        "cancellation_rate_pct": 10.4,
+        "delayed_pct": 41.58
+      }
+    ],
+    "time_by_hour": [
+      {
+        "crs_dep_hour": 0,
+        "total_flights": 3885,
+        "avg_dep_delay": 11.84,
+        "avg_arr_delay": 2.08,
+        "cancellation_rate_pct": 1.83,
+        "delayed_pct": 17.83
+      },
+      {
+        "crs_dep_hour": 1,
+        "total_flights": 1214,
+        "avg_dep_delay": 11.77,
+        "avg_arr_delay": 2.17,
+        "cancellation_rate_pct": 1.65,
+        "delayed_pct": 15.86
+      },
+      {
+        "crs_dep_hour": 2,
+        "total_flights": 508,
+        "avg_dep_delay": 10.75,
+        "avg_arr_delay": 2.98,
+        "cancellation_rate_pct": 1.18,
+        "delayed_pct": 23.51
+      },
+      {
+        "crs_dep_hour": 3,
+        "total_flights": 209,
+        "avg_dep_delay": 18.29,
+        "avg_arr_delay": 7.87,
+        "cancellation_rate_pct": 1.91,
+        "delayed_pct": 15.61
+      },
+      {
+        "crs_dep_hour": 4,
+        "total_flights": 147,
+        "avg_dep_delay": 0.94,
+        "avg_arr_delay": -8.94,
+        "cancellation_rate_pct": 2.04,
+        "delayed_pct": 14.58
+      },
+      {
+        "crs_dep_hour": 5,
+        "total_flights": 67629,
+        "avg_dep_delay": 4.68,
+        "avg_arr_delay": -2.01,
+        "cancellation_rate_pct": 2.1,
+        "delayed_pct": 9.31
+      },
+      {
+        "crs_dep_hour": 6,
+        "total_flights": 160494,
+        "avg_dep_delay": 3.93,
+        "avg_arr_delay": -1.77,
+        "cancellation_rate_pct": 2.08,
+        "delayed_pct": 10.39
+      },
+      {
+        "crs_dep_hour": 7,
+        "total_flights": 167591,
+        "avg_dep_delay": 4.64,
+        "avg_arr_delay": -0.44,
+        "cancellation_rate_pct": 1.75,
+        "delayed_pct": 13.07
+      },
+      {
+        "crs_dep_hour": 8,
+        "total_flights": 160601,
+        "avg_dep_delay": 5.75,
+        "avg_arr_delay": 0.63,
+        "cancellation_rate_pct": 1.77,
+        "delayed_pct": 14.56
+      },
+      {
+        "crs_dep_hour": 9,
+        "total_flights": 132445,
+        "avg_dep_delay": 6.96,
+        "avg_arr_delay": 1.46,
+        "cancellation_rate_pct": 1.67,
+        "delayed_pct": 15.78
+      },
+      {
+        "crs_dep_hour": 10,
+        "total_flights": 142141,
+        "avg_dep_delay": 8.86,
+        "avg_arr_delay": 3.09,
+        "cancellation_rate_pct": 1.86,
+        "delayed_pct": 17.37
+      },
+      {
+        "crs_dep_hour": 11,
+        "total_flights": 146553,
+        "avg_dep_delay": 10.36,
+        "avg_arr_delay": 4.63,
+        "cancellation_rate_pct": 1.55,
+        "delayed_pct": 19.14
+      },
+      {
+        "crs_dep_hour": 12,
+        "total_flights": 137024,
+        "avg_dep_delay": 12.35,
+        "avg_arr_delay": 7.14,
+        "cancellation_rate_pct": 1.77,
+        "delayed_pct": 20.84
+      },
+      {
+        "crs_dep_hour": 13,
+        "total_flights": 137194,
+        "avg_dep_delay": 13.66,
+        "avg_arr_delay": 8.84,
+        "cancellation_rate_pct": 1.63,
+        "delayed_pct": 22.71
+      },
+      {
+        "crs_dep_hour": 14,
+        "total_flights": 135621,
+        "avg_dep_delay": 16.57,
+        "avg_arr_delay": 12.34,
+        "cancellation_rate_pct": 2.01,
+        "delayed_pct": 25.53
+      },
+      {
+        "crs_dep_hour": 15,
+        "total_flights": 133041,
+        "avg_dep_delay": 17.85,
+        "avg_arr_delay": 13.87,
+        "cancellation_rate_pct": 2.12,
+        "delayed_pct": 27.31
+      },
+      {
+        "crs_dep_hour": 16,
+        "total_flights": 133659,
+        "avg_dep_delay": 19.23,
+        "avg_arr_delay": 15.94,
+        "cancellation_rate_pct": 2.4,
+        "delayed_pct": 29.17
+      },
+      {
+        "crs_dep_hour": 17,
+        "total_flights": 145965,
+        "avg_dep_delay": 21.16,
+        "avg_arr_delay": 17.59,
+        "cancellation_rate_pct": 2.68,
+        "delayed_pct": 30.52
+      },
+      {
+        "crs_dep_hour": 18,
+        "total_flights": 139845,
+        "avg_dep_delay": 22.27,
+        "avg_arr_delay": 17.82,
+        "cancellation_rate_pct": 2.94,
+        "delayed_pct": 31.17
+      },
+      {
+        "crs_dep_hour": 19,
+        "total_flights": 125778,
+        "avg_dep_delay": 23.87,
+        "avg_arr_delay": 18.67,
+        "cancellation_rate_pct": 3.08,
+        "delayed_pct": 32.09
+      },
+      {
+        "crs_dep_hour": 20,
+        "total_flights": 104864,
+        "avg_dep_delay": 22.58,
+        "avg_arr_delay": 16.25,
+        "cancellation_rate_pct": 3.15,
+        "delayed_pct": 31.33
+      },
+      {
+        "crs_dep_hour": 21,
+        "total_flights": 76999,
+        "avg_dep_delay": 21.75,
+        "avg_arr_delay": 15.37,
+        "cancellation_rate_pct": 2.94,
+        "delayed_pct": 29.56
+      },
+      {
+        "crs_dep_hour": 22,
+        "total_flights": 52960,
+        "avg_dep_delay": 21.61,
+        "avg_arr_delay": 15.0,
+        "cancellation_rate_pct": 3.52,
+        "delayed_pct": 29.41
+      },
+      {
+        "crs_dep_hour": 23,
+        "total_flights": 19304,
+        "avg_dep_delay": 13.41,
+        "avg_arr_delay": 5.68,
+        "cancellation_rate_pct": 1.85,
+        "delayed_pct": 21.37
+      }
+    ],
+    "time_by_day_of_week": [
+      {
+        "flight_day_of_week": 1,
+        "total_flights": 319994,
+        "avg_dep_delay": 15.66,
+        "avg_arr_delay": 10.53,
+        "cancellation_rate_pct": 2.32,
+        "delayed_pct": 24.01
+      },
+      {
+        "flight_day_of_week": 2,
+        "total_flights": 328615,
+        "avg_dep_delay": 10.37,
+        "avg_arr_delay": 4.47,
+        "cancellation_rate_pct": 2.0,
+        "delayed_pct": 18.43
+      },
+      {
+        "flight_day_of_week": 3,
+        "total_flights": 349731,
+        "avg_dep_delay": 10.79,
+        "avg_arr_delay": 5.43,
+        "cancellation_rate_pct": 1.74,
+        "delayed_pct": 19.37
+      },
+      {
+        "flight_day_of_week": 4,
+        "total_flights": 352402,
+        "avg_dep_delay": 14.79,
+        "avg_arr_delay": 10.13,
+        "cancellation_rate_pct": 2.58,
+        "delayed_pct": 23.42
+      },
+      {
+        "flight_day_of_week": 5,
+        "total_flights": 333702,
+        "avg_dep_delay": 13.21,
+        "avg_arr_delay": 8.39,
+        "cancellation_rate_pct": 2.01,
+        "delayed_pct": 22.33
+      },
+      {
+        "flight_day_of_week": 6,
+        "total_flights": 298258,
+        "avg_dep_delay": 13.13,
+        "avg_arr_delay": 7.58,
+        "cancellation_rate_pct": 2.08,
+        "delayed_pct": 21.57
+      },
+      {
+        "flight_day_of_week": 7,
+        "total_flights": 342969,
+        "avg_dep_delay": 17.62,
+        "avg_arr_delay": 13.25,
+        "cancellation_rate_pct": 2.58,
+        "delayed_pct": 26.03
+      }
+    ],
+    "time_by_month": [
+      {
+        "flight_month": 1,
+        "total_flights": 539747,
+        "avg_dep_delay": 10.28,
+        "avg_arr_delay": 3.76,
+        "cancellation_rate_pct": 3.02,
+        "delayed_pct": 18.79
+      },
+      {
+        "flight_month": 4,
+        "total_flights": 583950,
+        "avg_dep_delay": 10.37,
+        "avg_arr_delay": 5.66,
+        "cancellation_rate_pct": 0.84,
+        "delayed_pct": 19.66
+      },
+      {
+        "flight_month": 7,
+        "total_flights": 631428,
+        "avg_dep_delay": 21.42,
+        "avg_arr_delay": 17.35,
+        "cancellation_rate_pct": 2.45,
+        "delayed_pct": 28.89
+      },
+      {
+        "flight_month": 11,
+        "total_flights": 570546,
+        "avg_dep_delay": 11.64,
+        "avg_arr_delay": 6.37,
+        "cancellation_rate_pct": 2.49,
+        "delayed_pct": 20.56
+      }
+    ],
+    "time_by_season": [
+      {
+        "season": "Autumn",
+        "total_flights": 570546,
+        "avg_dep_delay": 11.64,
+        "avg_arr_delay": 6.37,
+        "cancellation_rate_pct": 2.49,
+        "delayed_pct": 20.56
+      },
+      {
+        "season": "Spring",
+        "total_flights": 583950,
+        "avg_dep_delay": 10.37,
+        "avg_arr_delay": 5.66,
+        "cancellation_rate_pct": 0.84,
+        "delayed_pct": 19.66
+      },
+      {
+        "season": "Summer",
+        "total_flights": 631428,
+        "avg_dep_delay": 21.42,
+        "avg_arr_delay": 17.35,
+        "cancellation_rate_pct": 2.45,
+        "delayed_pct": 28.89
+      },
+      {
+        "season": "Winter",
+        "total_flights": 539747,
+        "avg_dep_delay": 10.28,
+        "avg_arr_delay": 3.76,
+        "cancellation_rate_pct": 3.02,
+        "delayed_pct": 18.79
+      }
+    ],
+    "time_by_weekend": [
+      {
+        "is_weekend": false,
+        "total_flights": 1684444,
+        "avg_dep_delay": 12.94,
+        "avg_arr_delay": 7.78,
+        "cancellation_rate_pct": 2.13,
+        "delayed_pct": 21.5
+      },
+      {
+        "is_weekend": true,
+        "total_flights": 641227,
+        "avg_dep_delay": 15.52,
+        "avg_arr_delay": 10.61,
+        "cancellation_rate_pct": 2.34,
+        "delayed_pct": 23.95
+      }
+    ],
+    "time_by_departure_period": [
+      {
+        "scheduled_departure_period": "Early Afternoon",
+        "total_flights": 409839,
+        "avg_dep_delay": 14.18,
+        "avg_arr_delay": 9.43,
+        "cancellation_rate_pct": 1.81,
+        "delayed_pct": 23.02
+      },
+      {
+        "scheduled_departure_period": "Early Morning",
+        "total_flights": 556315,
+        "avg_dep_delay": 4.76,
+        "avg_arr_delay": -0.71,
+        "cancellation_rate_pct": 1.89,
+        "delayed_pct": 12.27
+      },
+      {
+        "scheduled_departure_period": "Evening",
+        "total_flights": 447486,
+        "avg_dep_delay": 22.7,
+        "avg_arr_delay": 17.27,
+        "cancellation_rate_pct": 3.03,
+        "delayed_pct": 31.19
+      },
+      {
+        "scheduled_departure_period": "Late Afternoon",
+        "total_flights": 412665,
+        "avg_dep_delay": 19.47,
+        "avg_arr_delay": 15.85,
+        "cancellation_rate_pct": 2.41,
+        "delayed_pct": 29.05
+      },
+      {
+        "scheduled_departure_period": "Late Morning",
+        "total_flights": 421139,
+        "avg_dep_delay": 8.78,
+        "avg_arr_delay": 3.12,
+        "cancellation_rate_pct": 1.69,
+        "delayed_pct": 17.49
+      },
+      {
+        "scheduled_departure_period": "Night",
+        "total_flights": 78227,
+        "avg_dep_delay": 18.8,
+        "avg_arr_delay": 11.68,
+        "cancellation_rate_pct": 2.97,
+        "delayed_pct": 26.5
+      }
+    ],
+    "time_by_peak": [
+      {
+        "is_peak_departure": 0,
+        "total_flights": 1159293,
+        "avg_dep_delay": 14.47,
+        "avg_arr_delay": 9.03,
+        "cancellation_rate_pct": 2.11,
+        "delayed_pct": 22.93
+      },
+      {
+        "is_peak_departure": 1,
+        "total_flights": 1166378,
+        "avg_dep_delay": 12.85,
+        "avg_arr_delay": 8.08,
+        "cancellation_rate_pct": 2.27,
+        "delayed_pct": 21.42
+      }
+    ],
+    "time_by_holiday_period": [
+      {
+        "is_holiday_period": 0,
+        "total_flights": 1591608,
+        "avg_dep_delay": 13.41,
+        "avg_arr_delay": 8.22,
+        "cancellation_rate_pct": 1.98,
+        "delayed_pct": 21.88
+      },
+      {
+        "is_holiday_period": 1,
+        "total_flights": 734063,
+        "avg_dep_delay": 14.18,
+        "avg_arr_delay": 9.28,
+        "cancellation_rate_pct": 2.65,
+        "delayed_pct": 22.82
+      }
+    ],
+    "delay_causes": [
+      {
+        "cause": "Late Aircraft",
+        "total_minutes": 14585538.0,
+        "share_of_delay_minutes_pct": 38.82,
+        "flights_affected": 252290,
+        "pct_of_delayed_flights": 50.17
+      },
+      {
+        "cause": "Carrier",
+        "total_minutes": 12083912.0,
+        "share_of_delay_minutes_pct": 32.16,
+        "flights_affected": 263481,
+        "pct_of_delayed_flights": 52.39
+      },
+      {
+        "cause": "NAS",
+        "total_minutes": 8345489.0,
+        "share_of_delay_minutes_pct": 22.21,
+        "flights_affected": 260036,
+        "pct_of_delayed_flights": 51.71
+      },
+      {
+        "cause": "Weather",
+        "total_minutes": 2506123.0,
+        "share_of_delay_minutes_pct": 6.67,
+        "flights_affected": 34275,
+        "pct_of_delayed_flights": 6.82
+      },
+      {
+        "cause": "Security",
+        "total_minutes": 51785.0,
+        "share_of_delay_minutes_pct": 0.14,
+        "flights_affected": 1744,
+        "pct_of_delayed_flights": 0.35
+      }
+    ],
+    "delay_primary_cause": [
+      {
+        "primary_delay_cause": "Late Aircraft",
+        "count": 191455
+      },
+      {
+        "primary_delay_cause": "Carrier",
+        "count": 150681
+      },
+      {
+        "primary_delay_cause": "NAS",
+        "count": 138476
+      },
+      {
+        "primary_delay_cause": "Weather",
+        "count": 21342
+      },
+      {
+        "primary_delay_cause": "Security",
+        "count": 950
+      },
+      {
+        "primary_delay_cause": null,
+        "count": 11
+      }
+    ],
+    "delay_causes_by_month": [
+      {
+        "flight_month": 1,
+        "Carrier": 2510886.0,
+        "Weather": 629972.0,
+        "NAS": 1381827.0,
+        "Security": 10550.0,
+        "Late Aircraft": 2410759.0
+      },
+      {
+        "flight_month": 4,
+        "Carrier": 2563581.0,
+        "Weather": 433723.0,
+        "NAS": 1743517.0,
+        "Security": 14791.0,
+        "Late Aircraft": 3085757.0
+      },
+      {
+        "flight_month": 7,
+        "Carrier": 4477900.0,
+        "Weather": 1057529.0,
+        "NAS": 2985238.0,
+        "Security": 15270.0,
+        "Late Aircraft": 5880680.0
+      },
+      {
+        "flight_month": 11,
+        "Carrier": 2531545.0,
+        "Weather": 384899.0,
+        "NAS": 2234907.0,
+        "Security": 11174.0,
+        "Late Aircraft": 3208342.0
+      }
+    ],
+    "delay_causes_by_carrier": [
+      {
+        "Reporting_Airline": "AA",
+        "Carrier": 32.93,
+        "Weather": 5.76,
+        "NAS": 15.79,
+        "Security": 0.12,
+        "Late Aircraft": 45.4
+      },
+      {
+        "Reporting_Airline": "AS",
+        "Carrier": 27.21,
+        "Weather": 3.89,
+        "NAS": 28.25,
+        "Security": 0.49,
+        "Late Aircraft": 40.15
+      },
+      {
+        "Reporting_Airline": "B6",
+        "Carrier": 28.91,
+        "Weather": 2.16,
+        "NAS": 26.68,
+        "Security": 0.13,
+        "Late Aircraft": 42.11
+      },
+      {
+        "Reporting_Airline": "DL",
+        "Carrier": 42.04,
+        "Weather": 6.13,
+        "NAS": 21.76,
+        "Security": 0.05,
+        "Late Aircraft": 30.02
+      },
+      {
+        "Reporting_Airline": "F9",
+        "Carrier": 28.01,
+        "Weather": 2.92,
+        "NAS": 19.65,
+        "Security": 0.0,
+        "Late Aircraft": 49.43
+      },
+      {
+        "Reporting_Airline": "G4",
+        "Carrier": 29.33,
+        "Weather": 12.24,
+        "NAS": 17.72,
+        "Security": 0.59,
+        "Late Aircraft": 40.12
+      },
+      {
+        "Reporting_Airline": "HA",
+        "Carrier": 58.68,
+        "Weather": 5.25,
+        "NAS": 1.31,
+        "Security": 0.3,
+        "Late Aircraft": 34.46
+      },
+      {
+        "Reporting_Airline": "MQ",
+        "Carrier": 20.77,
+        "Weather": 12.6,
+        "NAS": 24.58,
+        "Security": 0.1,
+        "Late Aircraft": 41.94
+      },
+      {
+        "Reporting_Airline": "NK",
+        "Carrier": 24.93,
+        "Weather": 2.76,
+        "NAS": 46.78,
+        "Security": 0.32,
+        "Late Aircraft": 25.21
+      },
+      {
+        "Reporting_Airline": "OH",
+        "Carrier": 28.52,
+        "Weather": 8.31,
+        "NAS": 14.14,
+        "Security": 0.16,
+        "Late Aircraft": 48.86
+      },
+      {
+        "Reporting_Airline": "OO",
+        "Carrier": 46.19,
+        "Weather": 14.89,
+        "NAS": 19.73,
+        "Security": 0.14,
+        "Late Aircraft": 19.05
+      },
+      {
+        "Reporting_Airline": "UA",
+        "Carrier": 25.22,
+        "Weather": 5.43,
+        "NAS": 31.93,
+        "Security": 0.01,
+        "Late Aircraft": 37.42
+      },
+      {
+        "Reporting_Airline": "WN",
+        "Carrier": 25.8,
+        "Weather": 3.26,
+        "NAS": 19.6,
+        "Security": 0.24,
+        "Late Aircraft": 51.11
+      },
+      {
+        "Reporting_Airline": "YX",
+        "Carrier": 24.65,
+        "Weather": 5.87,
+        "NAS": 35.06,
+        "Security": 0.04,
+        "Late Aircraft": 34.38
+      }
+    ],
+    "delay_statistics": [
+      {
+        "variable": "ArrDelay",
+        "n": 2268105.0,
+        "mean": 8.555,
+        "median": -6.0,
+        "std": 60.64,
+        "min": -87.0,
+        "max": 3282.0,
+        "skewness": 9.126,
+        "p1": -37.0,
+        "p5": -28.0,
+        "p25": -16.0,
+        "p75": 11.0,
+        "p90": 49.0,
+        "p95": 93.0,
+        "p99": 232.0
+      },
+      {
+        "variable": "DepDelay",
+        "n": 2274777.0,
+        "mean": 13.654,
+        "median": -2.0,
+        "std": 58.153,
+        "min": -60.0,
+        "max": 3298.0,
+        "skewness": 10.136,
+        "p1": -15.0,
+        "p5": -11.0,
+        "p25": -6.0,
+        "p75": 10.0,
+        "p90": 48.0,
+        "p95": 91.0,
+        "p99": 231.0
+      }
+    ],
+    "delay_statistics_by_carrier": [
+      {
+        "Reporting_Airline": "OH",
+        "n": 78554,
+        "mean": 16.92,
+        "median": -5.0,
+        "std": 87.37,
+        "p90": 73.0
+      },
+      {
+        "Reporting_Airline": "F9",
+        "n": 64907,
+        "mean": 15.21,
+        "median": -6.0,
+        "std": 77.61,
+        "p90": 72.0
+      },
+      {
+        "Reporting_Airline": "AA",
+        "n": 314317,
+        "mean": 14.04,
+        "median": -5.0,
+        "std": 80.57,
+        "p90": 63.0
+      },
+      {
+        "Reporting_Airline": "G4",
+        "n": 43495,
+        "mean": 12.65,
+        "median": -6.0,
+        "std": 79.44,
+        "p90": 58.0
+      },
+      {
+        "Reporting_Airline": "B6",
+        "n": 76155,
+        "mean": 10.25,
+        "median": -6.0,
+        "std": 62.36,
+        "p90": 63.0
+      },
+      {
+        "Reporting_Airline": "UA",
+        "n": 258133,
+        "mean": 8.58,
+        "median": -6.0,
+        "std": 58.78,
+        "p90": 50.0
+      },
+      {
+        "Reporting_Airline": "OO",
+        "n": 271649,
+        "mean": 8.53,
+        "median": -7.0,
+        "std": 64.71,
+        "p90": 48.0
+      },
+      {
+        "Reporting_Airline": "HA",
+        "n": 26339,
+        "mean": 7.05,
+        "median": 0.0,
+        "std": 42.06,
+        "p90": 26.0
+      },
+      {
+        "Reporting_Airline": "MQ",
+        "n": 94685,
+        "mean": 6.46,
+        "median": -6.0,
+        "std": 52.03,
+        "p90": 44.0
+      },
+      {
+        "Reporting_Airline": "DL",
+        "n": 332702,
+        "mean": 6.21,
+        "median": -8.0,
+        "std": 57.37,
+        "p90": 44.0
+      },
+      {
+        "Reporting_Airline": "WN",
+        "n": 454304,
+        "mean": 5.98,
+        "median": -5.0,
+        "std": 39.27,
+        "p90": 41.0
+      },
+      {
+        "Reporting_Airline": "YX",
+        "n": 110095,
+        "mean": 5.43,
+        "median": -8.0,
+        "std": 52.35,
+        "p90": 48.0
+      },
+      {
+        "Reporting_Airline": "NK",
+        "n": 63578,
+        "mean": 5.07,
+        "median": -8.0,
+        "std": 51.4,
+        "p90": 46.0
+      },
+      {
+        "Reporting_Airline": "AS",
+        "n": 79192,
+        "mean": 3.91,
+        "median": -4.0,
+        "std": 37.79,
+        "p90": 36.0
+      }
+    ],
+    "distance_by_band": [
+      {
+        "distance_band": "Short (<500 mi)",
+        "total_flights": 781492,
+        "avg_dep_delay": 12.54,
+        "avg_arr_delay": 8.38,
+        "cancellation_rate_pct": 2.74,
+        "delayed_pct": 21.17
+      },
+      {
+        "distance_band": "Medium (500-1499 mi)",
+        "total_flights": 1233113,
+        "avg_dep_delay": 14.42,
+        "avg_arr_delay": 9.38,
+        "cancellation_rate_pct": 2.11,
+        "delayed_pct": 22.99
+      },
+      {
+        "distance_band": "Long (>=1500 mi)",
+        "total_flights": 311066,
+        "avg_dep_delay": 13.39,
+        "avg_arr_delay": 5.73,
+        "cancellation_rate_pct": 1.14,
+        "delayed_pct": 21.45
+      }
+    ],
+    "distance_by_250_miles": [
+      {
+        "distance_from_miles": 0,
+        "total_flights": 258624,
+        "avg_dep_delay": 12.12,
+        "avg_arr_delay": 8.47,
+        "cancellation_rate_pct": 2.99,
+        "delayed_pct": 20.79
+      },
+      {
+        "distance_from_miles": 250,
+        "total_flights": 522868,
+        "avg_dep_delay": 12.75,
+        "avg_arr_delay": 8.34,
+        "cancellation_rate_pct": 2.61,
+        "delayed_pct": 21.36
+      },
+      {
+        "distance_from_miles": 500,
+        "total_flights": 457225,
+        "avg_dep_delay": 14.5,
+        "avg_arr_delay": 9.98,
+        "cancellation_rate_pct": 2.46,
+        "delayed_pct": 22.83
+      },
+      {
+        "distance_from_miles": 750,
+        "total_flights": 386410,
+        "avg_dep_delay": 14.36,
+        "avg_arr_delay": 9.18,
+        "cancellation_rate_pct": 2.0,
+        "delayed_pct": 23.08
+      },
+      {
+        "distance_from_miles": 1000,
+        "total_flights": 277517,
+        "avg_dep_delay": 14.41,
+        "avg_arr_delay": 9.14,
+        "cancellation_rate_pct": 1.81,
+        "delayed_pct": 23.35
+      },
+      {
+        "distance_from_miles": 1250,
+        "total_flights": 111961,
+        "avg_dep_delay": 14.32,
+        "avg_arr_delay": 8.25,
+        "cancellation_rate_pct": 1.78,
+        "delayed_pct": 22.45
+      },
+      {
+        "distance_from_miles": 1500,
+        "total_flights": 108801,
+        "avg_dep_delay": 14.41,
+        "avg_arr_delay": 7.64,
+        "cancellation_rate_pct": 1.3,
+        "delayed_pct": 22.74
+      },
+      {
+        "distance_from_miles": 1750,
+        "total_flights": 54669,
+        "avg_dep_delay": 12.83,
+        "avg_arr_delay": 5.68,
+        "cancellation_rate_pct": 1.02,
+        "delayed_pct": 21.35
+      },
+      {
+        "distance_from_miles": 2000,
+        "total_flights": 40954,
+        "avg_dep_delay": 12.71,
+        "avg_arr_delay": 4.75,
+        "cancellation_rate_pct": 1.06,
+        "delayed_pct": 20.83
+      },
+      {
+        "distance_from_miles": 2250,
+        "total_flights": 57397,
+        "avg_dep_delay": 13.14,
+        "avg_arr_delay": 4.72,
+        "cancellation_rate_pct": 1.1,
+        "delayed_pct": 20.75
+      },
+      {
+        "distance_from_miles": 2500,
+        "total_flights": 49245,
+        "avg_dep_delay": 12.63,
+        "avg_arr_delay": 3.58,
+        "cancellation_rate_pct": 1.0,
+        "delayed_pct": 20.03
+      }
+    ],
+    "duration_group": [
+      {
+        "scheduled_flight_duration_group": "Very Short (<90 min)",
+        "total_flights": 460404,
+        "avg_dep_delay": 11.77,
+        "avg_arr_delay": 8.03,
+        "cancellation_rate_pct": 2.55,
+        "delayed_pct": 20.67
+      },
+      {
+        "scheduled_flight_duration_group": "Short (90-179 min)",
+        "total_flights": 1271526,
+        "avg_dep_delay": 14.15,
+        "avg_arr_delay": 9.4,
+        "cancellation_rate_pct": 2.36,
+        "delayed_pct": 22.67
+      },
+      {
+        "scheduled_flight_duration_group": "Medium (180-299 min)",
+        "total_flights": 463886,
+        "avg_dep_delay": 14.31,
+        "avg_arr_delay": 7.95,
+        "cancellation_rate_pct": 1.67,
+        "delayed_pct": 22.72
+      },
+      {
+        "scheduled_flight_duration_group": "Long (>=300 min)",
+        "total_flights": 129855,
+        "avg_dep_delay": 13.14,
+        "avg_arr_delay": 4.32,
+        "cancellation_rate_pct": 1.09,
+        "delayed_pct": 20.71
+      }
+    ],
+    "correlations": {
+      "distance_vs_arr_delay": -0.0146,
+      "distance_vs_is_delayed": 0.0025,
+      "scheduled_duration_vs_arr_delay": -0.0144,
+      "dep_hour_vs_is_delayed": 0.1692,
+      "origin_traffic_vs_is_delayed": 0.0463
+    },
+    "eda_answers": {
+      "Q1 Do some airlines have larger delays than others?": "Yes. Frontier has the highest delayed share (28.09%, mean arrival delay 15.21 min); Hawaiian Airlines has the lowest (17.59%, 7.05 min).",
+      "Q2 Does departure time affect the chance of delay?": "Yes. The delayed share ranges from 9.31% (05:00) to 32.09% (19:00), counting hours with at least 1,000 flights.",
+      "Q3 Are longer distances associated with larger delays?": "Delayed share by distance band: Short (<500 mi): 21.17%, Medium (500-1499 mi): 22.99%, Long (>=1500 mi): 21.45%. Pearson correlation between distance and arrival delay is -0.0146, so there is no meaningful linear relationship.",
+      "Q4 What are the most common delay causes?": "By minutes: Late Aircraft (38.82%), then Carrier (32.16%). By flights affected: Carrier (52.39% of delayed flights).",
+      "Q5 Do some airports or routes perform worse?": "Yes. Among airports with 1,000+ arrivals, SFB (Sanford, FL) has the highest mean arrival delay (27.03 min). Among routes with 200+ flights, DCA-CVG is delayed most often (43.63%)."
+    }
+  }
+}

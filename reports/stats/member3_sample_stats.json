@@ -1,0 +1,2081 @@
+{
+  "mode": "sample",
+  "label": "SAMPLE RESULTS (~10000 rows per month, smoke test only - NOT final)",
+  "is_sample": true,
+  "status": "completed",
+  "started_at": "2026-12-11T20:12:25+00:00",
+  "timings_seconds": {
+    "01_validate_and_extract_zips": 4.86,
+    "02_read_and_standardize_schema": 10.77,
+    "03_global_exact_duplicate_removal": 2.05,
+    "04_type_casting_and_normalisation": 5.65,
+    "05_missing_value_profile": 1.43,
+    "06_invalid_and_suspicious_detection": 2.06,
+    "07_outlier_analysis_and_derived_features": 7.02,
+    "08_write_parquet": 2.23,
+    "09_validate_output": 1.38
+  },
+  "sample_rows_per_month": 10000,
+  "sampling_method": "deterministic seeded random sample per month (seed=42), capped at 10000 rows",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "hadoop": {
+      "needed": true,
+      "hadoop_home": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\tools\\hadoop",
+      "downloaded": true
+    },
+    "pyspark_python": "C:\\Users\\eng Mohamed\\AppData\\Local\\Programs\\Python\\Python310\\python.exe",
+    "pyspark": "3.5.5",
+    "java": "17.0.21.1",
+    "driver_memory": "6g",
+    "shuffle_partitions": 48,
+    "cores": 16
+  },
+  "schema": {
+    "columns_per_month": {
+      "2025-01": [
+        "ActualElapsedTime",
+        "AirTime",
+        "ArrDel15",
+        "ArrDelay",
+        "ArrDelayMinutes",
+        "ArrTime",
+        "ArrTimeBlk",
+        "ArrivalDelayGroups",
+        "CRSArrTime",
+        "CRSDepTime",
+        "CRSElapsedTime",
+        "CancellationCode",
+        "Cancelled",
+        "CarrierDelay",
+        "DOT_ID_Reporting_Airline",
+        "DayOfWeek",
+        "DayofMonth",
+        "DepDel15",
+        "DepDelay",
+        "DepDelayMinutes",
+        "DepTime",
+        "DepTimeBlk",
+        "DepartureDelayGroups",
+        "Dest",
+        "DestAirportID",
+        "DestAirportSeqID",
+        "DestCityMarketID",
+        "DestCityName",
+        "DestState",
+        "DestStateFips",
+        "DestStateName",
+        "DestWac",
+        "Distance",
+        "DistanceGroup",
+        "Div1Airport",
+        "Div1AirportID",
+        "Div1AirportSeqID",
+        "Div1LongestGTime",
+        "Div1TailNum",
+        "Div1TotalGTime",
+        "Div1WheelsOff",
+        "Div1WheelsOn",
+        "Div2Airport",
+        "Div2AirportID",
+        "Div2AirportSeqID",
+        "Div2LongestGTime",
+        "Div2TailNum",
+        "Div2TotalGTime",
+        "Div2WheelsOff",
+        "Div2WheelsOn",
+        "Div3Airport",
+        "Div3AirportID",
+        "Div3AirportSeqID",
+        "Div3LongestGTime",
+        "Div3TailNum",
+        "Div3TotalGTime",
+        "Div3WheelsOff",
+        "Div3WheelsOn",
+        "Div4Airport",
+        "Div4AirportID",
+        "Div4AirportSeqID",
+        "Div4LongestGTime",
+        "Div4TailNum",
+        "Div4TotalGTime",
+        "Div4WheelsOff",
+        "Div4WheelsOn",
+        "Div5Airport",
+        "Div5AirportID",
+        "Div5AirportSeqID",
+        "Div5LongestGTime",
+        "Div5TailNum",
+        "Div5TotalGTime",
+        "Div5WheelsOff",
+        "Div5WheelsOn",
+        "DivActualElapsedTime",
+        "DivAirportLandings",
+        "DivArrDelay",
+        "DivDistance",
+        "DivReachedDest",
+        "Diverted",
+        "FirstDepTime",
+        "FlightDate",
+        "Flight_Number_Reporting_Airline",
+        "Flights",
+        "IATA_CODE_Reporting_Airline",
+        "LateAircraftDelay",
+        "LongestAddGTime",
+        "Month",
+        "NASDelay",
+        "Origin",
+        "OriginAirportID",
+        "OriginAirportSeqID",
+        "OriginCityMarketID",
+        "OriginCityName",
+        "OriginState",
+        "OriginStateFips",
+        "OriginStateName",
+        "OriginWac",
+        "Quarter",
+        "Reporting_Airline",
+        "SecurityDelay",
+        "Tail_Number",
+        "TaxiIn",
+        "TaxiOut",
+        "TotalAddGTime",
+        "WeatherDelay",
+        "WheelsOff",
+        "WheelsOn",
+        "Year",
+        "_empty_col_109"
+      ],
+      "2025-04": [
+        "ActualElapsedTime",
+        "AirTime",
+        "ArrDel15",
+        "ArrDelay",
+        "ArrDelayMinutes",
+        "ArrTime",
+        "ArrTimeBlk",
+        "ArrivalDelayGroups",
+        "CRSArrTime",
+        "CRSDepTime",
+        "CRSElapsedTime",
+        "CancellationCode",
+        "Cancelled",
+        "CarrierDelay",
+        "DOT_ID_Reporting_Airline",
+        "DayOfWeek",
+        "DayofMonth",
+        "DepDel15",
+        "DepDelay",
+        "DepDelayMinutes",
+        "DepTime",
+        "DepTimeBlk",
+        "DepartureDelayGroups",
+        "Dest",
+        "DestAirportID",
+        "DestAirportSeqID",
+        "DestCityMarketID",
+        "DestCityName",
+        "DestState",
+        "DestStateFips",
+        "DestStateName",
+        "DestWac",
+        "Distance",
+        "DistanceGroup",
+        "Div1Airport",
+        "Div1AirportID",
+        "Div1AirportSeqID",
+        "Div1LongestGTime",
+        "Div1TailNum",
+        "Div1TotalGTime",
+        "Div1WheelsOff",
+        "Div1WheelsOn",
+        "Div2Airport",
+        "Div2AirportID",
+        "Div2AirportSeqID",
+        "Div2LongestGTime",
+        "Div2TailNum",
+        "Div2TotalGTime",
+        "Div2WheelsOff",
+        "Div2WheelsOn",
+        "Div3Airport",
+        "Div3AirportID",
+        "Div3AirportSeqID",
+        "Div3LongestGTime",
+        "Div3TailNum",
+        "Div3TotalGTime",
+        "Div3WheelsOff",
+        "Div3WheelsOn",
+        "Div4Airport",
+        "Div4AirportID",
+        "Div4AirportSeqID",
+        "Div4LongestGTime",
+        "Div4TailNum",
+        "Div4TotalGTime",
+        "Div4WheelsOff",
+        "Div4WheelsOn",
+        "Div5Airport",
+        "Div5AirportID",
+        "Div5AirportSeqID",
+        "Div5LongestGTime",
+        "Div5TailNum",
+        "Div5TotalGTime",
+        "Div5WheelsOff",
+        "Div5WheelsOn",
+        "DivActualElapsedTime",
+        "DivAirportLandings",
+        "DivArrDelay",
+        "DivDistance",
+        "DivReachedDest",
+        "Diverted",
+        "FirstDepTime",
+        "FlightDate",
+        "Flight_Number_Reporting_Airline",
+        "Flights",
+        "IATA_CODE_Reporting_Airline",
+        "LateAircraftDelay",
+        "LongestAddGTime",
+        "Month",
+        "NASDelay",
+        "Origin",
+        "OriginAirportID",
+        "OriginAirportSeqID",
+        "OriginCityMarketID",
+        "OriginCityName",
+        "OriginState",
+        "OriginStateFips",
+        "OriginStateName",
+        "OriginWac",
+        "Quarter",
+        "Reporting_Airline",
+        "SecurityDelay",
+        "Tail_Number",
+        "TaxiIn",
+        "TaxiOut",
+        "TotalAddGTime",
+        "WeatherDelay",
+        "WheelsOff",
+        "WheelsOn",
+        "Year",
+        "_empty_col_109"
+      ],
+      "2025-07": [
+        "ActualElapsedTime",
+        "AirTime",
+        "ArrDel15",
+        "ArrDelay",
+        "ArrDelayMinutes",
+        "ArrTime",
+        "ArrTimeBlk",
+        "ArrivalDelayGroups",
+        "CRSArrTime",
+        "CRSDepTime",
+        "CRSElapsedTime",
+        "CancellationCode",
+        "Cancelled",
+        "CarrierDelay",
+        "DOT_ID_Reporting_Airline",
+        "DayOfWeek",
+        "DayofMonth",
+        "DepDel15",
+        "DepDelay",
+        "DepDelayMinutes",
+        "DepTime",
+        "DepTimeBlk",
+        "DepartureDelayGroups",
+        "Dest",
+        "DestAirportID",
+        "DestAirportSeqID",
+        "DestCityMarketID",
+        "DestCityName",
+        "DestState",
+        "DestStateFips",
+        "DestStateName",
+        "DestWac",
+        "Distance",
+        "DistanceGroup",
+        "Div1Airport",
+        "Div1AirportID",
+        "Div1AirportSeqID",
+        "Div1LongestGTime",
+        "Div1TailNum",
+        "Div1TotalGTime",
+        "Div1WheelsOff",
+        "Div1WheelsOn",
+        "Div2Airport",
+        "Div2AirportID",
+        "Div2AirportSeqID",
+        "Div2LongestGTime",
+        "Div2TailNum",
+        "Div2TotalGTime",
+        "Div2WheelsOff",
+        "Div2WheelsOn",
+        "Div3Airport",
+        "Div3AirportID",
+        "Div3AirportSeqID",
+        "Div3LongestGTime",
+        "Div3TailNum",
+        "Div3TotalGTime",
+        "Div3WheelsOff",
+        "Div3WheelsOn",
+        "Div4Airport",
+        "Div4AirportID",
+        "Div4AirportSeqID",
+        "Div4LongestGTime",
+        "Div4TailNum",
+        "Div4TotalGTime",
+        "Div4WheelsOff",
+        "Div4WheelsOn",
+        "Div5Airport",
+        "Div5AirportID",
+        "Div5AirportSeqID",
+        "Div5LongestGTime",
+        "Div5TailNum",
+        "Div5TotalGTime",
+        "Div5WheelsOff",
+        "Div5WheelsOn",
+        "DivActualElapsedTime",
+        "DivAirportLandings",
+        "DivArrDelay",
+        "DivDistance",
+        "DivReachedDest",
+        "Diverted",
+        "FirstDepTime",
+        "FlightDate",
+        "Flight_Number_Reporting_Airline",
+        "Flights",
+        "IATA_CODE_Reporting_Airline",
+        "LateAircraftDelay",
+        "LongestAddGTime",
+        "Month",
+        "NASDelay",
+        "Origin",
+        "OriginAirportID",
+        "OriginAirportSeqID",
+        "OriginCityMarketID",
+        "OriginCityName",
+        "OriginState",
+        "OriginStateFips",
+        "OriginStateName",
+        "OriginWac",
+        "Quarter",
+        "Reporting_Airline",
+        "SecurityDelay",
+        "Tail_Number",
+        "TaxiIn",
+        "TaxiOut",
+        "TotalAddGTime",
+        "WeatherDelay",
+        "WheelsOff",
+        "WheelsOn",
+        "Year",
+        "_empty_col_109"
+      ],
+      "2025-11": [
+        "ActualElapsedTime",
+        "AirTime",
+        "ArrDel15",
+        "ArrDelay",
+        "ArrDelayMinutes",
+        "ArrTime",
+        "ArrTimeBlk",
+        "ArrivalDelayGroups",
+        "CRSArrTime",
+        "CRSDepTime",
+        "CRSElapsedTime",
+        "CancellationCode",
+        "Cancelled",
+        "CarrierDelay",
+        "DOT_ID_Reporting_Airline",
+        "DayOfWeek",
+        "DayofMonth",
+        "DepDel15",
+        "DepDelay",
+        "DepDelayMinutes",
+        "DepTime",
+        "DepTimeBlk",
+        "DepartureDelayGroups",
+        "Dest",
+        "DestAirportID",
+        "DestAirportSeqID",
+        "DestCityMarketID",
+        "DestCityName",
+        "DestState",
+        "DestStateFips",
+        "DestStateName",
+        "DestWac",
+        "Distance",
+        "DistanceGroup",
+        "Div1Airport",
+        "Div1AirportID",
+        "Div1AirportSeqID",
+        "Div1LongestGTime",
+        "Div1TailNum",
+        "Div1TotalGTime",
+        "Div1WheelsOff",
+        "Div1WheelsOn",
+        "Div2Airport",
+        "Div2AirportID",
+        "Div2AirportSeqID",
+        "Div2LongestGTime",
+        "Div2TailNum",
+        "Div2TotalGTime",
+        "Div2WheelsOff",
+        "Div2WheelsOn",
+        "Div3Airport",
+        "Div3AirportID",
+        "Div3AirportSeqID",
+        "Div3LongestGTime",
+        "Div3TailNum",
+        "Div3TotalGTime",
+        "Div3WheelsOff",
+        "Div3WheelsOn",
+        "Div4Airport",
+        "Div4AirportID",
+        "Div4AirportSeqID",
+        "Div4LongestGTime",
+        "Div4TailNum",
+        "Div4TotalGTime",
+        "Div4WheelsOff",
+        "Div4WheelsOn",
+        "Div5Airport",
+        "Div5AirportID",
+        "Div5AirportSeqID",
+        "Div5LongestGTime",
+        "Div5TailNum",
+        "Div5TotalGTime",
+        "Div5WheelsOff",
+        "Div5WheelsOn",
+        "DivActualElapsedTime",
+        "DivAirportLandings",
+        "DivArrDelay",
+        "DivDistance",
+        "DivReachedDest",
+        "Diverted",
+        "FirstDepTime",
+        "FlightDate",
+        "Flight_Number_Reporting_Airline",
+        "Flights",
+        "IATA_CODE_Reporting_Airline",
+        "LateAircraftDelay",
+        "LongestAddGTime",
+        "Month",
+        "NASDelay",
+        "Origin",
+        "OriginAirportID",
+        "OriginAirportSeqID",
+        "OriginCityMarketID",
+        "OriginCityName",
+        "OriginState",
+        "OriginStateFips",
+        "OriginStateName",
+        "OriginWac",
+        "Quarter",
+        "Reporting_Airline",
+        "SecurityDelay",
+        "Tail_Number",
+        "TaxiIn",
+        "TaxiOut",
+        "TotalAddGTime",
+        "WeatherDelay",
+        "WheelsOff",
+        "WheelsOn",
+        "Year",
+        "_empty_col_109"
+      ]
+    },
+    "renamed_columns": [],
+    "padded_missing_columns": {},
+    "common_columns_count": 77,
+    "partial_columns": {},
+    "dropped_empty_columns": [
+      "Div2Airport",
+      "Div2AirportID",
+      "Div2AirportSeqID",
+      "Div2WheelsOn",
+      "Div2TotalGTime",
+      "Div2LongestGTime",
+      "Div2WheelsOff",
+      "Div2TailNum",
+      "Div3Airport",
+      "Div3AirportID",
+      "Div3AirportSeqID",
+      "Div3WheelsOn",
+      "Div3TotalGTime",
+      "Div3LongestGTime",
+      "Div3WheelsOff",
+      "Div3TailNum",
+      "Div4Airport",
+      "Div4AirportID",
+      "Div4AirportSeqID",
+      "Div4WheelsOn",
+      "Div4TotalGTime",
+      "Div4LongestGTime",
+      "Div4WheelsOff",
+      "Div4TailNum",
+      "Div5Airport",
+      "Div5AirportID",
+      "Div5AirportSeqID",
+      "Div5WheelsOn",
+      "Div5TotalGTime",
+      "Div5LongestGTime",
+      "Div5WheelsOff",
+      "Div5TailNum",
+      "_empty_col_109"
+    ],
+    "roles": {
+      "flight_date": "FlightDate",
+      "year": "Year",
+      "month": "Month",
+      "day_of_month": "DayofMonth",
+      "day_of_week": "DayOfWeek",
+      "carrier": "Reporting_Airline",
+      "flight_number": "Flight_Number_Reporting_Airline",
+      "tail_number": "Tail_Number",
+      "origin": "Origin",
+      "dest": "Dest",
+      "crs_dep_time": "CRSDepTime",
+      "dep_time": "DepTime",
+      "dep_delay": "DepDelay",
+      "dep_delay_minutes": "DepDelayMinutes",
+      "dep_del15": "DepDel15",
+      "taxi_out": "TaxiOut",
+      "wheels_off": "WheelsOff",
+      "wheels_on": "WheelsOn",
+      "taxi_in": "TaxiIn",
+      "crs_arr_time": "CRSArrTime",
+      "arr_time": "ArrTime",
+      "arr_delay": "ArrDelay",
+      "arr_delay_minutes": "ArrDelayMinutes",
+      "arr_del15": "ArrDel15",
+      "cancelled": "Cancelled",
+      "cancellation_code": "CancellationCode",
+      "diverted": "Diverted",
+      "crs_elapsed": "CRSElapsedTime",
+      "actual_elapsed": "ActualElapsedTime",
+      "air_time": "AirTime",
+      "flights": "Flights",
+      "distance": "Distance",
+      "carrier_delay": "CarrierDelay",
+      "weather_delay": "WeatherDelay",
+      "nas_delay": "NASDelay",
+      "security_delay": "SecurityDelay",
+      "late_aircraft_delay": "LateAircraftDelay"
+    },
+    "unresolved_roles": [],
+    "source_column_count": 77,
+    "column_kinds": {
+      "Year": "int",
+      "Quarter": "int",
+      "Month": "int",
+      "DayofMonth": "int",
+      "DayOfWeek": "int",
+      "FlightDate": "date",
+      "Reporting_Airline": "string",
+      "DOT_ID_Reporting_Airline": "int",
+      "IATA_CODE_Reporting_Airline": "string",
+      "Tail_Number": "string",
+      "Flight_Number_Reporting_Airline": "string",
+      "OriginAirportID": "int",
+      "OriginAirportSeqID": "int",
+      "OriginCityMarketID": "int",
+      "Origin": "string",
+      "OriginCityName": "string",
+      "OriginState": "string",
+      "OriginStateFips": "int",
+      "OriginStateName": "string",
+      "OriginWac": "int",
+      "DestAirportID": "int",
+      "DestAirportSeqID": "int",
+      "DestCityMarketID": "int",
+      "Dest": "string",
+      "DestCityName": "string",
+      "DestState": "string",
+      "DestStateFips": "int",
+      "DestStateName": "string",
+      "DestWac": "int",
+      "CRSDepTime": "int",
+      "DepTime": "int",
+      "DepDelay": "double",
+      "DepDelayMinutes": "double",
+      "DepDel15": "int",
+      "DepartureDelayGroups": "int",
+      "DepTimeBlk": "string",
+      "TaxiOut": "double",
+      "WheelsOff": "int",
+      "WheelsOn": "int",
+      "TaxiIn": "double",
+      "CRSArrTime": "int",
+      "ArrTime": "int",
+      "ArrDelay": "double",
+      "ArrDelayMinutes": "double",
+      "ArrDel15": "int",
+      "ArrivalDelayGroups": "int",
+      "ArrTimeBlk": "string",
+      "Cancelled": "int",
+      "CancellationCode": "string",
+      "Diverted": "int",
+      "CRSElapsedTime": "double",
+      "ActualElapsedTime": "double",
+      "AirTime": "double",
+      "Flights": "int",
+      "Distance": "double",
+      "DistanceGroup": "int",
+      "CarrierDelay": "double",
+      "WeatherDelay": "double",
+      "NASDelay": "double",
+      "SecurityDelay": "double",
+      "LateAircraftDelay": "double",
+      "FirstDepTime": "int",
+      "TotalAddGTime": "double",
+      "LongestAddGTime": "double",
+      "DivAirportLandings": "int",
+      "DivReachedDest": "int",
+      "DivActualElapsedTime": "double",
+      "DivArrDelay": "double",
+      "DivDistance": "double",
+      "Div1Airport": "string",
+      "Div1AirportID": "string",
+      "Div1AirportSeqID": "string",
+      "Div1WheelsOn": "string",
+      "Div1TotalGTime": "string",
+      "Div1LongestGTime": "string",
+      "Div1WheelsOff": "string",
+      "Div1TailNum": "string"
+    }
+  },
+  "duplicates": {
+    "rows_before": 40000,
+    "rows_after": 40000,
+    "rows_removed": 0,
+    "duplicate_groups": 0,
+    "rows_in_duplicate_groups": 0,
+    "largest_group_size": 1,
+    "scope": "global across all four months, all source columns compared exactly"
+  },
+  "cast_failures": {},
+  "missing_profile": {
+    "basis": "after malformed-row quarantine and exact-duplicate removal, before invalid-record handling",
+    "applicability_groups": [
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "dep_time",
+        "column": "DepTime",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 849,
+        "present_when_not_applicable": 39
+      },
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "dep_delay",
+        "column": "DepDelay",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 852,
+        "present_when_not_applicable": 36
+      },
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "dep_delay_minutes",
+        "column": "DepDelayMinutes",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 852,
+        "present_when_not_applicable": 36
+      },
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "dep_del15",
+        "column": "DepDel15",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 852,
+        "present_when_not_applicable": 36
+      },
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "taxi_out",
+        "column": "TaxiOut",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 882,
+        "present_when_not_applicable": 6
+      },
+      {
+        "group": "departure_fields",
+        "applies_when": "not cancelled",
+        "role": "wheels_off",
+        "column": "WheelsOff",
+        "applicable_rows": 39112,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 888,
+        "expected_missing_when_not_applicable": 882,
+        "present_when_not_applicable": 6
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "arr_time",
+        "column": "ArrTime",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 896,
+        "present_when_not_applicable": 89
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "arr_delay",
+        "column": "ArrDelay",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 985,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "arr_delay_minutes",
+        "column": "ArrDelayMinutes",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 985,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "arr_del15",
+        "column": "ArrDel15",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 985,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "taxi_in",
+        "column": "TaxiIn",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 896,
+        "present_when_not_applicable": 89
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "wheels_on",
+        "column": "WheelsOn",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 896,
+        "present_when_not_applicable": 89
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "actual_elapsed",
+        "column": "ActualElapsedTime",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 985,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "arrival_fields",
+        "applies_when": "not cancelled and not diverted",
+        "role": "air_time",
+        "column": "AirTime",
+        "applicable_rows": 39015,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 985,
+        "expected_missing_when_not_applicable": 985,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "delay_cause_fields",
+        "applies_when": "completed flight with ArrDelay >= 15",
+        "role": "carrier_delay",
+        "column": "CarrierDelay",
+        "applicable_rows": 8401,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 31599,
+        "expected_missing_when_not_applicable": 31599,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "delay_cause_fields",
+        "applies_when": "completed flight with ArrDelay >= 15",
+        "role": "weather_delay",
+        "column": "WeatherDelay",
+        "applicable_rows": 8401,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 31599,
+        "expected_missing_when_not_applicable": 31599,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "delay_cause_fields",
+        "applies_when": "completed flight with ArrDelay >= 15",
+        "role": "nas_delay",
+        "column": "NASDelay",
+        "applicable_rows": 8401,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 31599,
+        "expected_missing_when_not_applicable": 31599,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "delay_cause_fields",
+        "applies_when": "completed flight with ArrDelay >= 15",
+        "role": "security_delay",
+        "column": "SecurityDelay",
+        "applicable_rows": 8401,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 31599,
+        "expected_missing_when_not_applicable": 31599,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "delay_cause_fields",
+        "applies_when": "completed flight with ArrDelay >= 15",
+        "role": "late_aircraft_delay",
+        "column": "LateAircraftDelay",
+        "applicable_rows": 8401,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 31599,
+        "expected_missing_when_not_applicable": 31599,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "cancellation_code",
+        "applies_when": "cancelled",
+        "role": "cancellation_code",
+        "column": "CancellationCode",
+        "applicable_rows": 888,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 39112,
+        "expected_missing_when_not_applicable": 39112,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "flight_date",
+        "column": "FlightDate",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "carrier",
+        "column": "Reporting_Airline",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "flight_number",
+        "column": "Flight_Number_Reporting_Airline",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "origin",
+        "column": "Origin",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "dest",
+        "column": "Dest",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "cancelled",
+        "column": "Cancelled",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "diverted",
+        "column": "Diverted",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "crs_dep_time",
+        "column": "CRSDepTime",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "crs_arr_time",
+        "column": "CRSArrTime",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "crs_elapsed",
+        "column": "CRSElapsedTime",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      },
+      {
+        "group": "core_required_fields",
+        "applies_when": "always",
+        "role": "distance",
+        "column": "Distance",
+        "applicable_rows": 40000,
+        "missing_when_applicable": 0,
+        "missing_when_applicable_pct": 0.0,
+        "not_applicable_rows": 0,
+        "expected_missing_when_not_applicable": 0,
+        "present_when_not_applicable": 0
+      }
+    ],
+    "all_columns": [
+      {
+        "column": "Year",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Quarter",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Month",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DayofMonth",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DayOfWeek",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "FlightDate",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Reporting_Airline",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DOT_ID_Reporting_Airline",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "IATA_CODE_Reporting_Airline",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Tail_Number",
+        "null_count": 118,
+        "null_pct": 0.295
+      },
+      {
+        "column": "Flight_Number_Reporting_Airline",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginAirportID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginAirportSeqID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginCityMarketID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Origin",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginCityName",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginState",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginStateFips",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginStateName",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "OriginWac",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestAirportID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestAirportSeqID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestCityMarketID",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Dest",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestCityName",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestState",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestStateFips",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestStateName",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DestWac",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "CRSDepTime",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DepTime",
+        "null_count": 849,
+        "null_pct": 2.1225
+      },
+      {
+        "column": "DepDelay",
+        "null_count": 852,
+        "null_pct": 2.13
+      },
+      {
+        "column": "DepDelayMinutes",
+        "null_count": 852,
+        "null_pct": 2.13
+      },
+      {
+        "column": "DepDel15",
+        "null_count": 852,
+        "null_pct": 2.13
+      },
+      {
+        "column": "DepartureDelayGroups",
+        "null_count": 852,
+        "null_pct": 2.13
+      },
+      {
+        "column": "DepTimeBlk",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "TaxiOut",
+        "null_count": 882,
+        "null_pct": 2.205
+      },
+      {
+        "column": "WheelsOff",
+        "null_count": 882,
+        "null_pct": 2.205
+      },
+      {
+        "column": "WheelsOn",
+        "null_count": 896,
+        "null_pct": 2.24
+      },
+      {
+        "column": "TaxiIn",
+        "null_count": 896,
+        "null_pct": 2.24
+      },
+      {
+        "column": "CRSArrTime",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "ArrTime",
+        "null_count": 896,
+        "null_pct": 2.24
+      },
+      {
+        "column": "ArrDelay",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "ArrDelayMinutes",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "ArrDel15",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "ArrivalDelayGroups",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "ArrTimeBlk",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Cancelled",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "CancellationCode",
+        "null_count": 39112,
+        "null_pct": 97.78
+      },
+      {
+        "column": "Diverted",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "CRSElapsedTime",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "ActualElapsedTime",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "AirTime",
+        "null_count": 985,
+        "null_pct": 2.4625
+      },
+      {
+        "column": "Flights",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "Distance",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DistanceGroup",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "CarrierDelay",
+        "null_count": 31599,
+        "null_pct": 78.9975
+      },
+      {
+        "column": "WeatherDelay",
+        "null_count": 31599,
+        "null_pct": 78.9975
+      },
+      {
+        "column": "NASDelay",
+        "null_count": 31599,
+        "null_pct": 78.9975
+      },
+      {
+        "column": "SecurityDelay",
+        "null_count": 31599,
+        "null_pct": 78.9975
+      },
+      {
+        "column": "LateAircraftDelay",
+        "null_count": 31599,
+        "null_pct": 78.9975
+      },
+      {
+        "column": "FirstDepTime",
+        "null_count": 39673,
+        "null_pct": 99.1825
+      },
+      {
+        "column": "TotalAddGTime",
+        "null_count": 39673,
+        "null_pct": 99.1825
+      },
+      {
+        "column": "LongestAddGTime",
+        "null_count": 39673,
+        "null_pct": 99.1825
+      },
+      {
+        "column": "DivAirportLandings",
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      {
+        "column": "DivReachedDest",
+        "null_count": 39903,
+        "null_pct": 99.7575
+      },
+      {
+        "column": "DivActualElapsedTime",
+        "null_count": 39911,
+        "null_pct": 99.7775
+      },
+      {
+        "column": "DivArrDelay",
+        "null_count": 39911,
+        "null_pct": 99.7775
+      },
+      {
+        "column": "DivDistance",
+        "null_count": 39903,
+        "null_pct": 99.7575
+      },
+      {
+        "column": "Div1Airport",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1AirportID",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1AirportSeqID",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1WheelsOn",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1TotalGTime",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1LongestGTime",
+        "null_count": 39897,
+        "null_pct": 99.7425
+      },
+      {
+        "column": "Div1WheelsOff",
+        "null_count": 39911,
+        "null_pct": 99.7775
+      },
+      {
+        "column": "Div1TailNum",
+        "null_count": 39911,
+        "null_pct": 99.7775
+      }
+    ]
+  },
+  "invalid": {
+    "hard_rule_counts": {
+      "missing_or_unparseable_flight_date": 0,
+      "missing_origin_or_destination": 0,
+      "missing_carrier": 0,
+      "missing_flight_number": 0,
+      "invalid_cancelled_flag": 0,
+      "invalid_diverted_flag": 0,
+      "impossible_clock_time": 0,
+      "negative_duration_or_distance": 0
+    },
+    "hard_rules_not_evaluable_missing_columns": [],
+    "hard_invalid_rows_quarantined": 0,
+    "malformed_csv_rows_quarantined": 0,
+    "suspicious_rule_counts": {
+      "cancelled_and_diverted_both": 0,
+      "origin_equals_destination": 0,
+      "flight_date_outside_source_month": 0,
+      "flight_date_components_mismatch": 0,
+      "dep_delay_minutes_inconsistent": 0,
+      "dep_del15_inconsistent": 0,
+      "arr_delay_minutes_inconsistent": 0,
+      "arr_del15_inconsistent": 0,
+      "cancelled_with_operational_data": 39,
+      "completed_missing_arrival_data": 0,
+      "completed_missing_departure_data": 0,
+      "cancelled_missing_cancellation_code": 0,
+      "cancellation_code_on_non_cancelled": 0,
+      "actual_elapsed_less_than_air_time": 0,
+      "zero_distance": 0,
+      "cause_delay_sum_mismatch": 0,
+      "missing_scheduled_time": 0
+    },
+    "suspicious_rules_not_evaluable_missing_columns": [],
+    "suspicious_rows_kept_and_flagged": 39,
+    "rule_descriptions": {
+      "missing_or_unparseable_flight_date": "Flight date is null or could not be parsed",
+      "missing_origin_or_destination": "Origin or destination airport is missing",
+      "missing_carrier": "Reporting carrier is missing",
+      "missing_flight_number": "Flight number is missing",
+      "invalid_cancelled_flag": "Cancelled flag is null or not 0/1",
+      "invalid_diverted_flag": "Diverted flag is null or not 0/1",
+      "impossible_clock_time": "A HHMM clock field is outside 0000-2400 or has minutes > 59",
+      "negative_duration_or_distance": "Taxi/air/elapsed time or distance is negative (physically impossible; negative DELAYS are valid)",
+      "cancelled_and_diverted_both": "Record is flagged both cancelled and diverted",
+      "origin_equals_destination": "Origin equals destination",
+      "flight_date_outside_source_month": "Flight date falls outside the month of its source file",
+      "flight_date_components_mismatch": "Year/Month/DayofMonth columns disagree with the flight date",
+      "dep_delay_minutes_inconsistent": "DepDelayMinutes != max(DepDelay, 0)",
+      "dep_del15_inconsistent": "DepDel15 flag disagrees with DepDelay >= 15",
+      "arr_delay_minutes_inconsistent": "ArrDelayMinutes != max(ArrDelay, 0)",
+      "arr_del15_inconsistent": "ArrDel15 flag disagrees with ArrDelay >= 15",
+      "cancelled_with_operational_data": "Cancelled flight carries departure/arrival/air-time values",
+      "completed_missing_arrival_data": "Completed flight lacks arrival time or arrival delay",
+      "completed_missing_departure_data": "Non-cancelled flight lacks departure time or departure delay",
+      "cancelled_missing_cancellation_code": "Cancelled flight without a cancellation code",
+      "cancellation_code_on_non_cancelled": "Cancellation code present on a non-cancelled flight",
+      "actual_elapsed_less_than_air_time": "ActualElapsedTime is smaller than AirTime",
+      "zero_distance": "Distance equals zero",
+      "cause_delay_sum_mismatch": "Sum of delay-cause minutes differs from ArrDelay by more than 1",
+      "missing_scheduled_time": "Scheduled departure or arrival time is missing"
+    }
+  },
+  "preservation_expected_in_clean_output": {
+    "final_rows": 40000,
+    "cancelled": 888,
+    "diverted": 97,
+    "dep_neg": 23149,
+    "arr_neg": 24116,
+    "arr_max": 1481.0
+  },
+  "outliers": {
+    "dep_delay": {
+      "non_null_count": 39148,
+      "min": -36,
+      "max": 1485,
+      "mean": 13.437,
+      "stddev": 55.811,
+      "quantiles": {
+        "0.01": -15.0,
+        "0.05": -11.0,
+        "0.25": -6.0,
+        "0.5": -2.0,
+        "0.75": 10.0,
+        "0.95": 91.0,
+        "0.99": 227.0,
+        "0.999": 1485.0
+      },
+      "counts_at_or_above_minutes": {
+        "60": 3228,
+        "180": 662,
+        "360": 147,
+        "720": 34,
+        "1440": 2
+      },
+      "counts_at_or_below_minus_minutes": {
+        "30": 7,
+        "60": 0,
+        "120": 0
+      },
+      "iqr": 16.0,
+      "fence_1.5": {
+        "lower": -30.0,
+        "upper": 34.0,
+        "below_lower": 3,
+        "above_upper": 5107
+      },
+      "fence_3.0": {
+        "lower": -54.0,
+        "upper": 58.0,
+        "below_lower": 0,
+        "above_upper": 3273
+      }
+    },
+    "arr_delay": {
+      "non_null_count": 39015,
+      "min": -66,
+      "max": 1481,
+      "mean": 7.991,
+      "stddev": 57.93,
+      "quantiles": {
+        "0.01": -38.0,
+        "0.05": -28.0,
+        "0.25": -16.0,
+        "0.5": -6.0,
+        "0.75": 10.0,
+        "0.95": 91.0,
+        "0.99": 226.0,
+        "0.999": 1481.0
+      },
+      "counts_at_or_above_minutes": {
+        "60": 3184,
+        "180": 658,
+        "360": 141,
+        "720": 31,
+        "1440": 2
+      },
+      "counts_at_or_below_minus_minutes": {
+        "30": 1468,
+        "60": 2,
+        "120": 0
+      },
+      "iqr": 26.0,
+      "fence_1.5": {
+        "lower": -55.0,
+        "upper": 49.0,
+        "below_lower": 10,
+        "above_upper": 3814
+      },
+      "fence_3.0": {
+        "lower": -94.0,
+        "upper": 88.0,
+        "below_lower": 0,
+        "above_upper": 2058
+      }
+    },
+    "policy": "Extreme delays are legitimate and are never deleted. Rows beyond 3 x IQR fences are only flagged (dep_delay_outlier / arr_delay_outlier).",
+    "flag_fences_3xIQR": {
+      "dep_delay": {
+        "lower": -54.0,
+        "upper": 58.0
+      },
+      "arr_delay": {
+        "lower": -94.0,
+        "upper": 88.0
+      }
+    }
+  },
+  "derived_columns": [
+    "flight_status",
+    "flight_year",
+    "flight_month",
+    "flight_day_of_month",
+    "flight_day_of_week",
+    "is_weekend",
+    "season",
+    "route",
+    "crs_dep_hour",
+    "dep_time_of_day",
+    "dep_hour",
+    "crs_arr_hour",
+    "distance_band",
+    "is_dep_delayed_15",
+    "dep_delay_category",
+    "is_arr_delayed_15",
+    "arr_delay_category",
+    "delay_change_in_flight",
+    "taxi_total_minutes",
+    "total_cause_delay_minutes",
+    "primary_delay_cause",
+    "dep_delay_outlier",
+    "arr_delay_outlier",
+    "dq_suspicious_reasons",
+    "dq_suspicious_flag_count"
+  ],
+  "inputs": {
+    "2025-01": {
+      "zip": "flights_2025_01.zip",
+      "zip_bytes": 27108664,
+      "csv_files": [
+        "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\raw_csv\\2025_01\\On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_1.csv"
+      ],
+      "csv_bytes": 243177378,
+      "rows_in_pipeline_after_read": 10000,
+      "rows_in_source_file": 539747
+    },
+    "2025-04": {
+      "zip": "flights_2025_04.zip",
+      "zip_bytes": 29369186,
+      "csv_files": [
+        "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\raw_csv\\2025_04\\On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_4.csv"
+      ],
+      "csv_bytes": 264080573,
+      "rows_in_pipeline_after_read": 10000,
+      "rows_in_source_file": 583950
+    },
+    "2025-07": {
+      "zip": "flights_2025_07.zip",
+      "zip_bytes": 32208704,
+      "csv_files": [
+        "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\raw_csv\\2025_07\\On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_7.csv"
+      ],
+      "csv_bytes": 286174102,
+      "rows_in_pipeline_after_read": 10000,
+      "rows_in_source_file": 631428
+    },
+    "2025-11": {
+      "zip": "flights_2025_11.zip",
+      "zip_bytes": 28847755,
+      "csv_files": [
+        "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\raw_csv\\2025_11\\On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_11.csv"
+      ],
+      "csv_bytes": 258071953,
+      "rows_in_pipeline_after_read": 10000,
+      "rows_in_source_file": 570550
+    }
+  },
+  "row_counts": {
+    "rows_read_from_csv": 40000,
+    "malformed_quarantined": 0,
+    "exact_duplicates_removed": 0,
+    "hard_invalid_quarantined": 0,
+    "final_clean_rows": 40000,
+    "balanced": true,
+    "rows_by_month_read": {
+      "2025-01": 10000,
+      "2025-04": 10000,
+      "2025-07": 10000,
+      "2025-11": 10000
+    },
+    "rows_by_month_final": {
+      "2025-01": 10000,
+      "2025-11": 10000,
+      "2025-04": 10000,
+      "2025-07": 10000
+    },
+    "final_column_count": 106
+  },
+  "validation": {
+    "checks": [
+      {
+        "check": "parquet_row_count_matches_pipeline",
+        "passed": true,
+        "detail": "parquet rows=40000 pipeline final rows=40000"
+      },
+      {
+        "check": "no_hard_invalid_records_remain",
+        "passed": true,
+        "detail": {
+          "missing_or_unparseable_flight_date": 0,
+          "missing_origin_or_destination": 0,
+          "missing_carrier": 0,
+          "missing_flight_number": 0,
+          "invalid_cancelled_flag": 0,
+          "invalid_diverted_flag": 0,
+          "impossible_clock_time": 0,
+          "negative_duration_or_distance": 0
+        }
+      },
+      {
+        "check": "record_hash_unique_no_exact_duplicates",
+        "passed": true,
+        "detail": "rows=40000 distinct record hashes=40000"
+      },
+      {
+        "check": "cancelled_flights_preserved",
+        "passed": true,
+        "detail": "output=888 expected=888"
+      },
+      {
+        "check": "diverted_flights_preserved",
+        "passed": true,
+        "detail": "output=97 expected=97"
+      },
+      {
+        "check": "negative_departure_delays_preserved",
+        "passed": true,
+        "detail": "output=23149 expected=23149"
+      },
+      {
+        "check": "negative_arrival_delays_preserved",
+        "passed": true,
+        "detail": "output=24116 expected=24116"
+      },
+      {
+        "check": "extreme_delays_not_deleted",
+        "passed": true,
+        "detail": "max ArrDelay output=1481.0 before write=1481.0"
+      },
+      {
+        "check": "required_fields_complete",
+        "passed": true,
+        "detail": {
+          "flight_date": 0,
+          "carrier": 0,
+          "flight_number": 0,
+          "origin": 0,
+          "dest": 0,
+          "cancelled": 0,
+          "diverted": 0
+        }
+      },
+      {
+        "check": "all_source_months_present",
+        "passed": true,
+        "detail": "rows by source_month={'2025-01': 10000, '2025-11': 10000, '2025-04': 10000, '2025-07': 10000}"
+      },
+      {
+        "check": "only_expected_source_months",
+        "passed": true,
+        "detail": [
+          "2025-01",
+          "2025-04",
+          "2025-07",
+          "2025-11"
+        ]
+      },
+      {
+        "check": "derived_features_present",
+        "passed": true,
+        "detail": "25 derived columns; missing=[]"
+      },
+      {
+        "check": "arrival_delay_category_consistent",
+        "passed": true,
+        "detail": {
+          "cat_null": 0,
+          "cat_bad_canc": 0,
+          "cat_bad_div": 0,
+          "cat_bad_unknown": 0,
+          "cat_bad_early": 0,
+          "cat_bad_ontime": 0
+        }
+      },
+      {
+        "check": "row_count_reconciliation",
+        "passed": true,
+        "detail": {
+          "rows_read_from_csv": 40000,
+          "malformed_quarantined": 0,
+          "exact_duplicates_removed": 0,
+          "hard_invalid_quarantined": 0,
+          "final_clean_rows": 40000,
+          "balanced": true
+        }
+      }
+    ],
+    "all_passed": true,
+    "output_rows": 40000,
+    "output_columns": 106,
+    "rows_by_month_final": {
+      "2025-01": 10000,
+      "2025-11": 10000,
+      "2025-04": 10000,
+      "2025-07": 10000
+    },
+    "flight_status_distribution": {
+      "Diverted": 97,
+      "Cancelled": 888,
+      "Completed": 39015
+    },
+    "arr_delay_category_distribution": {
+      "Severe Delay": 658,
+      "Moderate Delay": 2526,
+      "Early": 24116,
+      "Diverted": 97,
+      "On Time": 6498,
+      "Minor Delay": 5217,
+      "Cancelled": 888
+    },
+    "is_arr_delayed_15_distribution": {
+      "False": 30614,
+      "True": 8401,
+      "None": 985
+    }
+  },
+  "outputs": {
+    "clean_parquet": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\processed\\flights_clean_sample.parquet",
+    "log_file": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\logs\\member3_sample_20261211_221225.log",
+    "stats_json": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\reports\\stats\\member3_sample_stats.json"
+  },
+  "cleaning_decisions": [
+    {
+      "step": "extract",
+      "decision": "Validated ZIP integrity and extracted CSV members",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "2025_01": {
+          "zip_bytes": 27108664,
+          "csv_files": [
+            "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_1.csv"
+          ]
+        },
+        "2025_04": {
+          "zip_bytes": 29369186,
+          "csv_files": [
+            "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_4.csv"
+          ]
+        },
+        "2025_07": {
+          "zip_bytes": 32208704,
+          "csv_files": [
+            "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_7.csv"
+          ]
+        },
+        "2025_11": {
+          "zip_bytes": 28847755,
+          "csv_files": [
+            "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_11.csv"
+          ]
+        }
+      },
+      "timestamp": "2026-12-11T20:12:32+00:00"
+    },
+    {
+      "step": "read",
+      "decision": "Read all CSV files as strings with explicit header-derived schema; kept source_month/source_file",
+      "rows_before": null,
+      "rows_after": 40000,
+      "rows_affected": null,
+      "details": {
+        "rows_by_month": {
+          "2025-01": 10000,
+          "2025-04": 10000,
+          "2025-07": 10000,
+          "2025-11": 10000
+        }
+      },
+      "timestamp": "2026-12-11T20:12:51+00:00"
+    },
+    {
+      "step": "sample",
+      "decision": "SAMPLE MODE: seeded random sample of up to 10000 rows per month",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "source_rows_in_file": {
+          "2025-01": 539747,
+          "2025-04": 583950,
+          "2025-07": 631428,
+          "2025-11": 570550
+        }
+      },
+      "timestamp": "2026-12-11T20:12:51+00:00"
+    },
+    {
+      "step": "malformed",
+      "decision": "Structurally malformed CSV records quarantined (not silently dropped)",
+      "rows_before": 40000,
+      "rows_after": 40000,
+      "rows_affected": 0,
+      "details": null,
+      "timestamp": "2026-12-11T20:12:51+00:00"
+    },
+    {
+      "step": "schema",
+      "decision": "Dropped columns that are 100% empty in every month (e.g. BTS trailing-comma column)",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "columns": [
+          "Div2Airport",
+          "Div2AirportID",
+          "Div2AirportSeqID",
+          "Div2WheelsOn",
+          "Div2TotalGTime",
+          "Div2LongestGTime",
+          "Div2WheelsOff",
+          "Div2TailNum",
+          "Div3Airport",
+          "Div3AirportID",
+          "Div3AirportSeqID",
+          "Div3WheelsOn",
+          "Div3TotalGTime",
+          "Div3LongestGTime",
+          "Div3WheelsOff",
+          "Div3TailNum",
+          "Div4Airport",
+          "Div4AirportID",
+          "Div4AirportSeqID",
+          "Div4WheelsOn",
+          "Div4TotalGTime",
+          "Div4LongestGTime",
+          "Div4WheelsOff",
+          "Div4TailNum",
+          "Div5Airport",
+          "Div5AirportID",
+          "Div5AirportSeqID",
+          "Div5WheelsOn",
+          "Div5TotalGTime",
+          "Div5LongestGTime",
+          "Div5WheelsOff",
+          "Div5TailNum",
+          "_empty_col_109"
+        ]
+      },
+      "timestamp": "2026-12-11T20:12:52+00:00"
+    },
+    {
+      "step": "exact_duplicates",
+      "decision": "Removed only exact duplicates across ALL source columns, globally across the four months (one copy kept; earliest source_month retained)",
+      "rows_before": 40000,
+      "rows_after": 40000,
+      "rows_affected": 0,
+      "details": {
+        "duplicate_groups": 0,
+        "largest_group": null
+      },
+      "timestamp": "2026-12-11T20:12:54+00:00"
+    },
+    {
+      "step": "typing",
+      "decision": "Trimmed strings, empty strings -> null, cast numeric/date columns. Unparseable values become null and are counted (never silently dropped)",
+      "rows_before": 40000,
+      "rows_after": 40000,
+      "rows_affected": 0,
+      "details": {
+        "cast_failures": {}
+      },
+      "timestamp": "2026-12-11T20:13:00+00:00"
+    },
+    {
+      "step": "missing_values",
+      "decision": "Profiled missing values by flight-field applicability. NO imputation: nulls on cancelled/diverted/non-delayed flights are structurally expected and left as null",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": null,
+      "timestamp": "2026-12-11T20:13:01+00:00"
+    },
+    {
+      "step": "invalid_records",
+      "decision": "Only genuinely invalid records (hard rules) moved to quarantine Parquet; merely suspicious records are KEPT and flagged in dq_suspicious_reasons",
+      "rows_before": 40000,
+      "rows_after": 40000,
+      "rows_affected": 0,
+      "details": {
+        "hard_rule_counts": {
+          "missing_or_unparseable_flight_date": 0,
+          "missing_origin_or_destination": 0,
+          "missing_carrier": 0,
+          "missing_flight_number": 0,
+          "invalid_cancelled_flag": 0,
+          "invalid_diverted_flag": 0,
+          "impossible_clock_time": 0,
+          "negative_duration_or_distance": 0
+        }
+      },
+      "timestamp": "2026-12-11T20:13:03+00:00"
+    },
+    {
+      "step": "preserve_status",
+      "decision": "Cancelled and diverted flights preserved; negative delays accepted as valid early departures/arrivals",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "cancelled": 888,
+        "diverted": 97,
+        "dep_neg": 23149,
+        "arr_neg": 24116
+      },
+      "timestamp": "2026-12-11T20:13:03+00:00"
+    },
+    {
+      "step": "outliers",
+      "decision": "Analysed delay outliers (quantiles, IQR fences, thresholds); flagged but did not delete",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": null,
+      "timestamp": "2026-12-11T20:13:10+00:00"
+    },
+    {
+      "step": "derived_features",
+      "decision": "Created derived features incl. arr_delay_category / is_arr_delayed_15 (Cancelled | Diverted | Unknown (no arrival delay) | Early (<0) | On Time (0-14) | Minor Delay (15-59) | Moderate Delay (60-179) | Severe Delay (>=180))",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "columns": [
+          "flight_status",
+          "flight_year",
+          "flight_month",
+          "flight_day_of_month",
+          "flight_day_of_week",
+          "is_weekend",
+          "season",
+          "route",
+          "crs_dep_hour",
+          "dep_time_of_day",
+          "dep_hour",
+          "crs_arr_hour",
+          "distance_band",
+          "is_dep_delayed_15",
+          "dep_delay_category",
+          "is_arr_delayed_15",
+          "arr_delay_category",
+          "delay_change_in_flight",
+          "taxi_total_minutes",
+          "total_cause_delay_minutes",
+          "primary_delay_cause",
+          "dep_delay_outlier",
+          "arr_delay_outlier",
+          "dq_suspicious_reasons",
+          "dq_suspicious_flag_count"
+        ]
+      },
+      "timestamp": "2026-12-11T20:13:10+00:00"
+    },
+    {
+      "step": "write",
+      "decision": "Wrote cleaned dataset to Parquet",
+      "rows_before": 40000,
+      "rows_after": 40000,
+      "rows_affected": 0,
+      "details": {
+        "clean_parquet": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\data\\processed\\flights_clean_sample.parquet",
+        "log_file": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\logs\\member3_sample_20261211_221225.log",
+        "stats_json": "C:\\Users\\eng Mohamed\\Downloads\\BigData_Airline_Project\\BigData_Airline_Project\\reports\\stats\\member3_sample_stats.json"
+      },
+      "timestamp": "2026-12-11T20:13:12+00:00"
+    },
+    {
+      "step": "validate",
+      "decision": "Re-read Parquet and ran final validation checks",
+      "rows_before": null,
+      "rows_after": null,
+      "rows_affected": null,
+      "details": {
+        "all_passed": true
+      },
+      "timestamp": "2026-12-11T20:13:14+00:00"
+    }
+  ],
+  "finished_at": "2026-12-11T20:13:14+00:00",
+  "elapsed_seconds": 48.38
+}

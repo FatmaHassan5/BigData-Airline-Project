@@ -1,0 +1,5 @@
+flight_month,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+1,539747,10.28,3.76,3.02,18.79
+4,583950,10.37,5.66,0.84,19.66
+7,631428,21.42,17.35,2.45,28.89
+11,570546,11.64,6.37,2.49,20.56

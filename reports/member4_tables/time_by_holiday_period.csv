@@ -1,0 +1,3 @@
+is_holiday_period,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+0,1591608,13.41,8.22,1.98,21.88
+1,734063,14.18,9.28,2.65,22.82

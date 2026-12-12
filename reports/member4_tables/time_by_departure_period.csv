@@ -1,0 +1,7 @@
+scheduled_departure_period,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+Early Afternoon,409839,14.18,9.43,1.81,23.02
+Early Morning,556315,4.76,-0.71,1.89,12.27
+Evening,447486,22.7,17.27,3.03,31.19
+Late Afternoon,412665,19.47,15.85,2.41,29.05
+Late Morning,421139,8.78,3.12,1.69,17.49
+Night,78227,18.8,11.68,2.97,26.5

@@ -1,0 +1,3 @@
+pyspark==3.5.5
+# Optional, only needed to run the notebook inside VS Code:
+# ipykernel

@@ -1,0 +1,35 @@
+﻿# Python environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store
+
+data/raw_csv/
+
+.github/modernize/
+
+# Hadoop temporary checksum files
+*.crc
+
+# Local Hadoop binaries
+/tools/hadoop/bin/hadoop.dll
+/tools/hadoop/bin/winutils.exe

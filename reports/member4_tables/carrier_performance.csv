@@ -1,0 +1,15 @@
+carrier,carrier_name,total_flights,avg_dep_delay,avg_arr_delay,cancellation_rate_pct,delayed_pct
+F9,Frontier,66433,19.28,15.21,2.12,28.09
+OH,PSA Airlines,83365,20.45,16.92,5.51,26.75
+AA,American Airlines,324027,19.41,14.04,2.66,25.84
+B6,JetBlue,78428,15.58,10.25,2.54,25.15
+G4,Allegiant,43901,15.06,12.65,0.61,24.88
+AS,Alaska Airlines,80559,7.55,3.91,1.36,21.98
+UA,United Airlines,262742,13.68,8.58,1.4,21.92
+MQ,Envoy Air,98405,9.73,6.46,3.54,21.3
+WN,Southwest,462541,12.88,5.98,1.55,21.13
+YX,Republic Airways,115969,9.16,5.43,4.87,20.73
+OO,SkyWest,278578,12.18,8.53,2.15,20.4
+NK,Spirit,64947,11.44,5.07,1.93,20.19
+DL,Delta Air Lines,339035,12.07,6.21,1.57,20.03
+HA,Hawaiian Airlines,26741,7.67,7.05,1.36,17.59
