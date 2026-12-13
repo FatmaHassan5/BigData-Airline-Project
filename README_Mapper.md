@@ -108,6 +108,3 @@ The expected count is `2268105`. The successful full-data run produced that coun
 
 The commands above validate the Mapper locally on Windows. To complete the Hadoop part of the project, coordinate with the Reducer teammate and run the Mapper and Reducer together using Hadoop Streaming with the input available in HDFS. Record the Hadoop command, output, and runtime for the project report. The local test output file is not a Hadoop execution log.
 
-## What to commit to GitHub
-
-Add this guide to the project repository root as `README_Mapper.md`, alongside the existing `README.md`. Commit the two Python source files under `scripts/`. Do not commit the generated multi-million-row output, the TSV part files, `.crc` files, or the test data output; keep those local or include only a small sample when the team needs one.
