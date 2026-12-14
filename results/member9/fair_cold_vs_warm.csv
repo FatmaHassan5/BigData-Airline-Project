@@ -1,0 +1,5 @@
+framework,warm_median_s,spark_startup_s,cold_first_run_s,end_to_end_s
+Pandas,0.589,0.0,0.505,0.5
+PySpark DataFrame,0.786,9.61,14.209,23.82
+PySpark RDD,25.7,10.45,33.353,43.8
+Spark SQL,0.769,9.44,13.061,22.5
