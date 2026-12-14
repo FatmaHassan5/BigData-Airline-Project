@@ -1,0 +1,19 @@
+NOTE: no mapreduce_times.csv results found -> using the single job from logs/hadoop_log.txt (15.15 s, no combiner, local mode).
+                   framework  records  delayed  matches_pandas                   note
+                      Pandas  2268105   502915            True identical to reference
+                 PySpark RDD  2268105   502915            True identical to reference
+           PySpark DataFrame  2268105   502915            True identical to reference
+                   Spark SQL  2268105   502915            True identical to reference
+MapReduce (Hadoop Streaming)  2268105   502915            True identical to reference
+
+                    Framework  Median warm time (s)  End-to-end time (s)  Correct
+                      Pandas                 0.589                 0.50     True
+MapReduce (Hadoop Streaming)                15.150                15.15     True
+                   Spark SQL                 0.769                22.50     True
+           PySpark DataFrame                 0.786                23.82     True
+                 PySpark RDD                25.700                43.80     True
+
+Overall delay rate: 22.17 %
+REMINDER: MapReduce = ONE job from the Hadoop log (no combiner); say so in the Limitations.
+Figures -> results/member9/figures
+Tables  -> results/member9/tables
