@@ -1,0 +1,3 @@
+variant,job_seconds,map_output_records,combine_input_records,combine_output_records,reduce_input_records,shuffle_reduction_pct
+no combiner,15.15,2268105,0,0,2268105,0.0
+combiner,20.21,2268105,2268105,112,112,99.995

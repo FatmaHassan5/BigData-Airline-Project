@@ -1,6 +1,7 @@
 Framework,Median warm time (s),End-to-end time (s),Correct,Scalability,Memory / disk,Optimiser,Fault tolerance
 Pandas,0.589,0.5,True,Single machine (limited by RAM),Whole dataset in memory,None,None
-MapReduce (Hadoop Streaming),15.15,15.15,True,"Cluster, horizontal",Disk between every stage,None,Yes (task retry)
+MapReduce (no combiner),15.15,15.15,True,"Cluster, horizontal",Disk between every stage,None,Yes (task retry)
+MapReduce (combiner),20.21,20.21,,"Cluster, horizontal",Disk between every stage,None,Yes (task retry)
 Spark SQL,0.769,22.5,True,"Cluster, horizontal",Spills to disk when needed,Catalyst optimiser,Yes (lineage)
 PySpark DataFrame,0.786,23.82,True,"Cluster, horizontal",Spills to disk when needed,Catalyst optimiser,Yes (lineage)
 PySpark RDD,25.7,43.8,True,"Cluster, horizontal",Spills to disk when needed,No (manual lambdas),Yes (lineage)

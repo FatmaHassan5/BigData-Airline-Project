@@ -1,6 +1,7 @@
 Framework,Median warm time (s),End-to-end time (s),Timing note,Correct
 Pandas,0.589,0.5,"Read + groupby, no Spark",True
-MapReduce (Hadoop Streaming),15.15,15.15,"Single job from Hadoop log (no combiner, local mode, 1 run)",True
+MapReduce (no combiner),15.15,15.15,"Job time from Hadoop log (local mode, 1 run; excludes `hadoop` client start-up)",True
+MapReduce (combiner),20.21,20.21,"Job time from Hadoop log (local mode, 1 run; excludes `hadoop` client start-up)",
 Spark SQL,0.769,22.5,Warm = query only; end-to-end = session start-up + first run in a fresh process,True
 PySpark DataFrame,0.786,23.82,Warm = query only; end-to-end = session start-up + first run in a fresh process,True
 PySpark RDD,25.7,43.8,Warm = query only; end-to-end = session start-up + first run in a fresh process,True

@@ -43,30 +43,69 @@ full = summ[summ["input_percent"] == top].set_index("framework")
 N_ROWS = int(full["rows"].iloc[0])
 
 
-# ---------------------------------------------------------------- MapReduce fallback (single job from Hadoop log)
-def hadoop_job_seconds(path="logs/hadoop_log.txt"):
+# ---------------------------------------------------------------- MapReduce numbers from the Hadoop job logs
+# Used when results/member9/mapreduce_times.csv (multi-run timing) does not exist.
+MR_LOGS = {"MapReduce (no combiner)": "logs/hadoop_log.txt",
+           "MapReduce (combiner)": "logs/hadoop_log_combiner.txt"}
+MR_FALLBACK = "MapReduce (Hadoop Streaming)"   # label used for the airline-level correctness check
+
+
+def read_log(path):
+    for enc in ("utf-16", "utf-8", "cp1252"):
+        try:
+            text = open(path, encoding=enc).read()
+            if "mapreduce.Job" in text:
+                return text
+        except Exception:
+            continue
+    return None
+
+
+def parse_hadoop_log(path):
+    """Job wall time (Running job -> completed) + job-level counters (the LAST occurrence = job total)."""
     if not os.path.exists(path):
         return None
-    text = open(path, encoding="utf-16", errors="replace").read()
+    text = read_log(path)
+    if not text:
+        return None
     st = r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3})"
     a = re.search(st + r" INFO mapreduce.Job: Running job", text)
     b = re.search(st + r" INFO mapreduce.Job: Job \S+ completed successfully", text)
     if not (a and b):
         return None
-    f = "%Y-%m-%d %H:%M:%S,%f"
-    return round((datetime.strptime(b.group(1), f) - datetime.strptime(a.group(1), f)).total_seconds(), 2)
+    fmt = "%Y-%m-%d %H:%M:%S,%f"
+    out = {"job_seconds": round((datetime.strptime(b.group(1), fmt) - datetime.strptime(a.group(1), fmt))
+                                .total_seconds(), 2)}
+    for key, label in (("map_output_records", "Map output records"), ("combine_input_records", "Combine input records"),
+                       ("combine_output_records", "Combine output records"),
+                       ("reduce_input_records", "Reduce input records")):
+        m = re.findall(label + r"=(\d+)", text)
+        out[key] = int(m[-1]) if m else None
+    return out
 
 
-MR_FALLBACK = "MapReduce (Hadoop Streaming)"
+mr_logs = {name: parse_hadoop_log(path) for name, path in MR_LOGS.items()}
+mr_logs = {k: v for k, v in mr_logs.items() if v}
 mr_single_run = False
-if not any(i.startswith("MapReduce") for i in cw.index):
-    sec = hadoop_job_seconds()
-    if sec:
-        cw.loc[MR_FALLBACK] = {"warm_median_s": sec, "spark_startup_s": 0.0, "cold_first_run_s": 0.0,
-                               "end_to_end_s": sec}
-        mr_single_run = True
-        print(f"NOTE: no mapreduce_times.csv results found -> using the single job from logs/hadoop_log.txt "
-              f"({sec} s, no combiner, local mode).")
+if not any(i.startswith("MapReduce") for i in cw.index) and mr_logs:
+    for name, d in mr_logs.items():
+        cw.loc[name] = {"warm_median_s": d["job_seconds"], "spark_startup_s": 0.0, "cold_first_run_s": 0.0,
+                        "end_to_end_s": d["job_seconds"]}
+    mr_single_run = True
+    print("NOTE: no mapreduce_times.csv results -> MapReduce rows come from the Hadoop job logs "
+          "(ONE run each, local mode): " + ", ".join(f"{k}={v['job_seconds']}s" for k, v in mr_logs.items()))
+
+# Combiner effect table (counters straight from the Hadoop logs)
+effect = pd.DataFrame([{
+    "variant": k.replace("MapReduce ", "").strip("()"), "job_seconds": d["job_seconds"],
+    "map_output_records": d["map_output_records"], "combine_input_records": d["combine_input_records"],
+    "combine_output_records": d["combine_output_records"], "reduce_input_records": d["reduce_input_records"],
+    "shuffle_reduction_pct": round(100 * (1 - d["reduce_input_records"] / d["map_output_records"]), 3)
+    if d["map_output_records"] and d["reduce_input_records"] is not None else None,
+} for k, d in mr_logs.items()])
+if len(effect):
+    effect.to_csv(f"{OUT}/mapreduce_combiner_effect.csv", index=False)
+    print("\nCombiner effect (from Hadoop counters):\n", effect.to_string(index=False))
 
 # ---------------------------------------------------------------- correctness of the airline-level outputs
 def read_result(path):
@@ -90,7 +129,9 @@ sources = {
     "PySpark RDD": read_result("results/member8/rdd_results.csv"),
     "PySpark DataFrame": read_result(f"{OUT}/dataframe_results.csv"),
     "Spark SQL": read_result(f"{OUT}/sparksql_results.csv"),
-    MR_FALLBACK: read_hadoop_output(),
+    "MapReduce (no combiner)": read_hadoop_output("reports/hadoop_output.txt"),
+    # optional: save the combiner job output as reports/hadoop_output_combiner.txt to verify it separately
+    "MapReduce (combiner)": read_hadoop_output("reports/hadoop_output_combiner.txt"),
 }
 sources = {k: v for k, v in sources.items() if v is not None}
 ref = sources.get("Pandas", sources["PySpark DataFrame"])
@@ -115,8 +156,6 @@ def is_correct(fw):
     row = checks[checks.framework == fw]
     if len(row):
         return bool(row["matches_pandas"].iloc[0])
-    if fw.startswith("MapReduce") and MR_FALLBACK in set(checks.framework):
-        return bool(checks.loc[checks.framework == MR_FALLBACK, "matches_pandas"].iloc[0])
     return None
 
 
@@ -144,8 +183,8 @@ for fw in order:
         note[fw] = "Read + groupby, no Spark"
     elif is_spark(fw):
         note[fw] = "Warm = query only; end-to-end = session start-up + first run in a fresh process"
-    elif fw == MR_FALLBACK:
-        note[fw] = "Single job from Hadoop log (no combiner, local mode, 1 run)"
+    elif fw in MR_LOGS and mr_single_run:
+        note[fw] = "Job time from Hadoop log (local mode, 1 run; excludes `hadoop` client start-up)"
     else:
         note[fw] = "Wall-clock of the whole `hadoop jar` call (local mode); median of runs"
 
@@ -337,6 +376,24 @@ fig.tight_layout()
 fig.savefig(f"{OUT}/execution_time_comparison.png", dpi=160)
 plt.close(fig)
 
+# Fig 10: effect of the combiner (shuffle volume and job time)
+if len(effect) >= 1:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    cols = ["#E15759" if v == "no combiner" else "#B07AA1" for v in effect["variant"]]
+    ax1.bar(effect["variant"], effect["reduce_input_records"], color=cols)
+    ax1.set_yscale("log")
+    ax1.set_title("Records shuffled to the reducer (log)")
+    for i, v in enumerate(effect["reduce_input_records"]):
+        ax1.text(i, v * 1.15, f"{int(v):,}", ha="center", fontsize=10)
+    ax2.bar(effect["variant"], effect["job_seconds"], color=cols)
+    ax2.set_title("Job time (s), local mode, 1 run each")
+    for i, v in enumerate(effect["job_seconds"]):
+        ax2.text(i, v + 0.3, f"{v:.2f}s", ha="center", fontsize=10)
+    ax2.set_ylim(0, effect["job_seconds"].max() * 1.2)
+    fig.tight_layout()
+    fig.savefig(f"{FIG}/fig10_combiner_effect.png", dpi=160)
+    plt.close(fig)
+
 # ---------------------------------------------------------------- Excel workbook
 run_list = (r100.groupby("framework")["seconds"].apply(lambda s: " / ".join(map(str, s))).reindex(order)
             .reset_index().rename(columns={"framework": "Framework", "seconds": "Warm runs (s)"}))
@@ -346,12 +403,14 @@ with pd.ExcelWriter(f"{TAB}/member9_results.xlsx", engine="openpyxl") as xw:
     run_list.to_excel(xw, sheet_name="Run times", index=False)
     cw.reset_index().rename(columns={"index": "framework"}).round(3).to_excel(xw, sheet_name="Cold vs warm", index=False)
     pd.read_csv(f"{OUT}/fair_scalability_table.csv").to_excel(xw, sheet_name="Scalability (median s)", index=False)
+    if len(effect):
+        effect.to_excel(xw, sheet_name="Combiner effect", index=False)
     for ws in xw.book.worksheets:
         for col in ws.columns:
             ws.column_dimensions[col[0].column_letter].width = max(len(str(c.value or "")) for c in col) + 3
 
 print("\nOverall delay rate:", overall, "%")
 if mr_single_run:
-    print("REMINDER: MapReduce = ONE job from the Hadoop log (no combiner); say so in the Limitations.")
+    print("REMINDER: MapReduce rows = ONE job each from the Hadoop logs (local mode); say so in the Limitations.")
 print("Figures ->", FIG)
 print("Tables  ->", TAB)

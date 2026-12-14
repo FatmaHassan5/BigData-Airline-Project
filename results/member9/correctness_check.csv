@@ -3,4 +3,4 @@ Pandas,2268105,502915,True,identical to reference
 PySpark RDD,2268105,502915,True,identical to reference
 PySpark DataFrame,2268105,502915,True,identical to reference
 Spark SQL,2268105,502915,True,identical to reference
-MapReduce (Hadoop Streaming),2268105,502915,True,identical to reference
+MapReduce (no combiner),2268105,502915,True,identical to reference
