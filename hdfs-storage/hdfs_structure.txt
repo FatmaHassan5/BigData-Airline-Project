@@ -1,0 +1,16 @@
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/advanced
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/advanced/ml
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/advanced/streaming
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/cleaned
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/logs
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/mapreduce
+drwxr-xr-x   - hp supergroup          0 2026-12-11 21:13 /user/hp/bigdata_project/mapreduce/input
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/mapreduce/output
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/processed
+drwxr-xr-x   - hp supergroup          0 2026-12-11 20:57 /user/hp/bigdata_project/raw
+-rw-r--r--   1 hp supergroup  243177378 2026-12-11 19:43 /user/hp/bigdata_project/raw/flights_2025_01.csv
+-rw-r--r--   1 hp supergroup  264080573 2026-12-11 19:43 /user/hp/bigdata_project/raw/flights_2025_04.csv
+-rw-r--r--   1 hp supergroup  286174102 2026-12-11 19:43 /user/hp/bigdata_project/raw/flights_2025_07.csv
+-rw-r--r--   1 hp supergroup  258071953 2026-12-11 19:43 /user/hp/bigdata_project/raw/flights_2025_11.csv
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/samples
+drwxr-xr-x   - hp supergroup          0 2026-12-11 19:17 /user/hp/bigdata_project/staging
