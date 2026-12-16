@@ -29,12 +29,10 @@ foreach ($pct in 25, 50, 75, 100) {
         $o = "/airline/out_${pct}_${variant}"
         for ($r = 1; $r -le $Runs; $r++) {
             hdfs dfs -rm -r -f $o 2>&1 | Out-Null
-            $files = "scripts\mapper.py,scripts\reducer.py"
-            $jobArgs = @("jar", $StreamingJar)
-            if ($variant -eq "combiner") { $files += ",scripts\combiner.py" }
-            $jobArgs += @("-files", $files, "-mapper", "python mapper.py")
-            if ($variant -eq "combiner") { $jobArgs += @("-combiner", "python combiner.py") }
-            $jobArgs += @("-reducer", "python reducer.py", "-input", $in, "-output", $o)
+            $base = "C:/airline_proj/scripts"
+            $jobArgs = @("jar", $StreamingJar, "-D", "mapreduce.framework.name=local", "-mapper", "python $base/mapper.py")
+            if ($variant -eq "combiner") { $jobArgs += @("-combiner", "python $base/combiner.py") }
+            $jobArgs += @("-reducer", "python $base/reducer.py", "-input", $in, "-output", $o)
 
             $sw = [Diagnostics.Stopwatch]::StartNew()
             & hadoop @jobArgs 2>&1 | Out-File -Append -Encoding ascii $log
