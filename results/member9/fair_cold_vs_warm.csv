@@ -1,5 +1,7 @@
 framework,warm_median_s,spark_startup_s,cold_first_run_s,end_to_end_s
-Pandas,0.589,0.0,0.505,0.5
-PySpark DataFrame,0.786,9.61,14.209,23.82
-PySpark RDD,25.7,10.45,33.353,43.8
-Spark SQL,0.769,9.44,13.061,22.5
+MapReduce (combiner),17.83,0.0,0.0,17.83
+MapReduce (no combiner),17.83,0.0,0.0,17.83
+Pandas,0.435,0.0,0.459,0.46
+PySpark DataFrame,0.417,12.37,5.956,18.33
+PySpark RDD,12.904,8.12,27.658,35.78
+Spark SQL,0.407,5.33,6.579,11.91

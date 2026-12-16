@@ -1,81 +1,105 @@
 input_percent,rows,framework,run,seconds,correct
-25,567459,Pandas,1,0.213,True
-25,567459,Pandas,2,0.208,True
-25,567459,Pandas,3,0.204,True
-25,567459,Pandas,4,0.206,True
-25,567459,Pandas,5,0.213,True
-25,567459,PySpark RDD,1,8.458,True
-25,567459,PySpark RDD,2,8.179,True
-25,567459,PySpark RDD,3,8.685,True
-25,567459,PySpark RDD,4,8.343,True
-25,567459,PySpark RDD,5,8.914,True
-25,567459,PySpark DataFrame,1,0.899,True
-25,567459,PySpark DataFrame,2,0.988,True
-25,567459,PySpark DataFrame,3,0.938,True
-25,567459,PySpark DataFrame,4,0.856,True
-25,567459,PySpark DataFrame,5,0.786,True
-25,567459,Spark SQL,1,0.77,True
-25,567459,Spark SQL,2,0.75,True
-25,567459,Spark SQL,3,0.755,True
-25,567459,Spark SQL,4,0.734,True
-25,567459,Spark SQL,5,0.772,True
-50,1134453,Pandas,1,0.429,True
-50,1134453,Pandas,2,0.439,True
-50,1134453,Pandas,3,0.386,True
-50,1134453,Pandas,4,0.388,True
-50,1134453,Pandas,5,0.358,True
-50,1134453,PySpark RDD,1,9.578,True
-50,1134453,PySpark RDD,2,15.279,True
-50,1134453,PySpark RDD,3,14.071,True
-50,1134453,PySpark RDD,4,14.039,True
-50,1134453,PySpark RDD,5,14.128,True
-50,1134453,PySpark DataFrame,1,0.719,True
-50,1134453,PySpark DataFrame,2,0.763,True
-50,1134453,PySpark DataFrame,3,0.775,True
-50,1134453,PySpark DataFrame,4,1.081,True
-50,1134453,PySpark DataFrame,5,0.781,True
-50,1134453,Spark SQL,1,0.71,True
-50,1134453,Spark SQL,2,0.716,True
-50,1134453,Spark SQL,3,0.716,True
-50,1134453,Spark SQL,4,0.684,True
-50,1134453,Spark SQL,5,0.714,True
-75,1701196,Pandas,1,0.546,True
-75,1701196,Pandas,2,0.536,True
-75,1701196,Pandas,3,0.598,True
-75,1701196,Pandas,4,0.556,True
-75,1701196,Pandas,5,0.533,True
-75,1701196,PySpark RDD,1,21.468,True
-75,1701196,PySpark RDD,2,18.891,True
-75,1701196,PySpark RDD,3,19.293,True
-75,1701196,PySpark RDD,4,19.656,True
-75,1701196,PySpark RDD,5,19.205,True
-75,1701196,PySpark DataFrame,1,0.775,True
-75,1701196,PySpark DataFrame,2,0.735,True
-75,1701196,PySpark DataFrame,3,0.754,True
-75,1701196,PySpark DataFrame,4,0.8,True
-75,1701196,PySpark DataFrame,5,0.72,True
-75,1701196,Spark SQL,1,0.719,True
-75,1701196,Spark SQL,2,0.674,True
-75,1701196,Spark SQL,3,0.695,True
-75,1701196,Spark SQL,4,0.775,True
-75,1701196,Spark SQL,5,0.808,True
-100,2268105,Pandas,1,0.744,True
-100,2268105,Pandas,2,0.616,True
-100,2268105,Pandas,3,0.589,True
-100,2268105,Pandas,4,0.58,True
-100,2268105,Pandas,5,0.587,True
-100,2268105,PySpark RDD,1,25.671,True
-100,2268105,PySpark RDD,2,25.862,True
-100,2268105,PySpark RDD,3,25.7,True
-100,2268105,PySpark RDD,4,26.236,True
-100,2268105,PySpark RDD,5,20.88,True
-100,2268105,PySpark DataFrame,1,1.165,True
-100,2268105,PySpark DataFrame,2,0.827,True
-100,2268105,PySpark DataFrame,3,0.774,True
-100,2268105,PySpark DataFrame,4,0.741,True
-100,2268105,PySpark DataFrame,5,0.786,True
-100,2268105,Spark SQL,1,0.75,True
-100,2268105,Spark SQL,2,0.746,True
-100,2268105,Spark SQL,3,0.769,True
-100,2268105,Spark SQL,4,0.797,True
-100,2268105,Spark SQL,5,0.788,True
+25,567459,Pandas,1,0.225,True
+25,567459,Pandas,2,0.189,True
+25,567459,Pandas,3,0.2,True
+25,567459,Pandas,4,0.21,True
+25,567459,Pandas,5,0.174,True
+25,567459,PySpark RDD,1,4.155,True
+25,567459,PySpark RDD,2,4.051,True
+25,567459,PySpark RDD,3,4.851,True
+25,567459,PySpark RDD,4,4.69,True
+25,567459,PySpark RDD,5,4.1,True
+25,567459,PySpark DataFrame,1,0.402,True
+25,567459,PySpark DataFrame,2,0.354,True
+25,567459,PySpark DataFrame,3,0.373,True
+25,567459,PySpark DataFrame,4,0.312,True
+25,567459,PySpark DataFrame,5,0.365,True
+25,567459,Spark SQL,1,0.318,True
+25,567459,Spark SQL,2,0.314,True
+25,567459,Spark SQL,3,0.301,True
+25,567459,Spark SQL,4,0.279,True
+25,567459,Spark SQL,5,0.297,True
+50,1134453,Pandas,1,0.196,True
+50,1134453,Pandas,2,0.195,True
+50,1134453,Pandas,3,0.192,True
+50,1134453,Pandas,4,0.194,True
+50,1134453,Pandas,5,0.176,True
+50,1134453,PySpark RDD,1,6.865,True
+50,1134453,PySpark RDD,2,6.714,True
+50,1134453,PySpark RDD,3,6.878,True
+50,1134453,PySpark RDD,4,6.696,True
+50,1134453,PySpark RDD,5,8.772,True
+50,1134453,PySpark DataFrame,1,0.411,True
+50,1134453,PySpark DataFrame,2,0.587,True
+50,1134453,PySpark DataFrame,3,0.698,True
+50,1134453,PySpark DataFrame,4,0.797,True
+50,1134453,PySpark DataFrame,5,0.644,True
+50,1134453,Spark SQL,1,0.737,True
+50,1134453,Spark SQL,2,0.738,True
+50,1134453,Spark SQL,3,0.688,True
+50,1134453,Spark SQL,4,0.675,True
+50,1134453,Spark SQL,5,0.666,True
+75,1701196,Pandas,1,0.315,True
+75,1701196,Pandas,2,0.294,True
+75,1701196,Pandas,3,0.278,True
+75,1701196,Pandas,4,0.284,True
+75,1701196,Pandas,5,0.282,True
+75,1701196,PySpark RDD,1,10.361,True
+75,1701196,PySpark RDD,2,10.013,True
+75,1701196,PySpark RDD,3,11.153,True
+75,1701196,PySpark RDD,4,10.472,True
+75,1701196,PySpark RDD,5,9.946,True
+75,1701196,PySpark DataFrame,1,0.353,True
+75,1701196,PySpark DataFrame,2,0.422,True
+75,1701196,PySpark DataFrame,3,0.429,True
+75,1701196,PySpark DataFrame,4,0.425,True
+75,1701196,PySpark DataFrame,5,0.693,True
+75,1701196,Spark SQL,1,0.497,True
+75,1701196,Spark SQL,2,0.52,True
+75,1701196,Spark SQL,3,0.54,True
+75,1701196,Spark SQL,4,0.427,True
+75,1701196,Spark SQL,5,0.501,True
+100,2268105,Pandas,1,0.435,True
+100,2268105,Pandas,2,0.466,True
+100,2268105,Pandas,3,0.437,True
+100,2268105,Pandas,4,0.364,True
+100,2268105,Pandas,5,0.351,True
+100,2268105,PySpark RDD,1,12.904,True
+100,2268105,PySpark RDD,2,12.62,True
+100,2268105,PySpark RDD,3,12.928,True
+100,2268105,PySpark RDD,4,12.776,True
+100,2268105,PySpark RDD,5,12.934,True
+100,2268105,PySpark DataFrame,1,0.417,True
+100,2268105,PySpark DataFrame,2,0.389,True
+100,2268105,PySpark DataFrame,3,0.412,True
+100,2268105,PySpark DataFrame,4,0.534,True
+100,2268105,PySpark DataFrame,5,0.446,True
+100,2268105,Spark SQL,1,0.377,True
+100,2268105,Spark SQL,2,0.416,True
+100,2268105,Spark SQL,3,0.479,True
+100,2268105,Spark SQL,4,0.407,True
+100,2268105,Spark SQL,5,0.389,True
+25,567459,MapReduce (no combiner),1,8.72,True
+25,567459,MapReduce (no combiner),2,7.9,True
+25,567459,MapReduce (no combiner),3,7.82,True
+25,567459,MapReduce (combiner),1,8.19,True
+25,567459,MapReduce (combiner),2,7.68,True
+25,567459,MapReduce (combiner),3,7.62,True
+50,1134453,MapReduce (no combiner),1,11.75,True
+50,1134453,MapReduce (no combiner),2,10.62,True
+50,1134453,MapReduce (no combiner),3,10.57,True
+50,1134453,MapReduce (combiner),1,10.66,True
+50,1134453,MapReduce (combiner),2,10.75,True
+50,1134453,MapReduce (combiner),3,10.76,True
+75,1701196,MapReduce (no combiner),1,16.81,True
+75,1701196,MapReduce (no combiner),2,14.79,True
+75,1701196,MapReduce (no combiner),3,16.48,True
+75,1701196,MapReduce (combiner),1,14.54,True
+75,1701196,MapReduce (combiner),2,14.77,True
+75,1701196,MapReduce (combiner),3,14.86,True
+100,2268105,MapReduce (no combiner),1,17.98,True
+100,2268105,MapReduce (no combiner),2,17.83,True
+100,2268105,MapReduce (no combiner),3,17.81,True
+100,2268105,MapReduce (combiner),1,17.98,True
+100,2268105,MapReduce (combiner),2,17.83,True
+100,2268105,MapReduce (combiner),3,16.98,True

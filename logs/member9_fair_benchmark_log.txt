@@ -1,55 +1,55 @@
-Spark startup: 9.72 s | part files: 8 | steps: [2, 4, 6, 8] | runs per cell: 5
-COLD Pandas             startup=0.0 s  first_run=0.505 s
-COLD PySpark RDD        startup=10.45 s  first_run=33.353 s
-COLD PySpark DataFrame  startup=9.61 s  first_run=14.209 s
-COLD Spark SQL          startup=9.44 s  first_run=13.061 s
+Spark startup: 5.13 s | part files: 8 | steps: [2, 4, 6, 8] | runs per cell: 5
+COLD Pandas             startup=0.0 s  first_run=0.459 s
+COLD PySpark RDD        startup=8.12 s  first_run=27.658 s
+COLD PySpark DataFrame  startup=12.37 s  first_run=5.956 s
+COLD Spark SQL          startup=5.33 s  first_run=6.579 s
 
 --- 25% (2 files, 567,459 rows) ---
-Pandas             median=0.208s min=0.204 max=0.213
-PySpark RDD        median=8.458s min=8.179 max=8.914
-PySpark DataFrame  median=0.899s min=0.786 max=0.988
-Spark SQL          median=0.755s min=0.734 max=0.772
+Pandas             median=0.200s min=0.174 max=0.225
+PySpark RDD        median=4.155s min=4.051 max=4.851
+PySpark DataFrame  median=0.365s min=0.312 max=0.402
+Spark SQL          median=0.301s min=0.279 max=0.318
 
 --- 50% (4 files, 1,134,453 rows) ---
-Pandas             median=0.388s min=0.358 max=0.439
-PySpark RDD        median=14.071s min=9.578 max=15.279
-PySpark DataFrame  median=0.775s min=0.719 max=1.081
-Spark SQL          median=0.714s min=0.684 max=0.716
+Pandas             median=0.194s min=0.176 max=0.196
+PySpark RDD        median=6.865s min=6.696 max=8.772
+PySpark DataFrame  median=0.644s min=0.411 max=0.797
+Spark SQL          median=0.688s min=0.666 max=0.738
 
 --- 75% (6 files, 1,701,196 rows) ---
-Pandas             median=0.546s min=0.533 max=0.598
-PySpark RDD        median=19.293s min=18.891 max=21.468
-PySpark DataFrame  median=0.754s min=0.720 max=0.800
-Spark SQL          median=0.719s min=0.674 max=0.808
+Pandas             median=0.284s min=0.278 max=0.315
+PySpark RDD        median=10.361s min=9.946 max=11.153
+PySpark DataFrame  median=0.425s min=0.353 max=0.693
+Spark SQL          median=0.501s min=0.427 max=0.540
 
 --- 100% (8 files, 2,268,105 rows) ---
-Pandas             median=0.589s min=0.580 max=0.744
-PySpark RDD        median=25.700s min=20.880 max=26.236
-PySpark DataFrame  median=0.786s min=0.741 max=1.165
-Spark SQL          median=0.769s min=0.746 max=0.797
-
-(no mapreduce_times.csv - run run_mapreduce_scalability.ps1 to add MapReduce)
+Pandas             median=0.435s min=0.351 max=0.466
+PySpark RDD        median=12.904s min=12.620 max=12.934
+PySpark DataFrame  median=0.417s min=0.389 max=0.534
+Spark SQL          median=0.407s min=0.377 max=0.479
 
 Median seconds per input size:
- framework      Pandas  PySpark DataFrame  PySpark RDD  Spark SQL
-input_percent                                                   
-25              0.208              0.899        8.458      0.755
-50              0.388              0.775       14.071      0.714
-75              0.546              0.754       19.293      0.719
-100             0.589              0.786       25.700      0.769
+ framework      MapReduce (combiner)  MapReduce (no combiner)  Pandas  PySpark DataFrame  PySpark RDD  Spark SQL
+input_percent                                                                                                  
+25                             7.68                     7.90   0.200              0.365        4.155      0.301
+50                            10.75                    10.62   0.194              0.644        6.865      0.688
+75                            14.77                    16.48   0.284              0.425       10.361      0.501
+100                           17.83                    17.83   0.435              0.417       12.904      0.407
 
 Cold vs warm vs end-to-end @100%:
-                    warm_median_s  spark_startup_s  cold_first_run_s  end_to_end_s
-framework                                                                        
-Pandas                     0.589             0.00             0.505          0.50
-PySpark DataFrame          0.786             9.61            14.209         23.82
-PySpark RDD               25.700            10.45            33.353         43.80
-Spark SQL                  0.769             9.44            13.061         22.50
+                          warm_median_s  spark_startup_s  cold_first_run_s  end_to_end_s
+framework                                                                              
+MapReduce (combiner)            17.830             0.00             0.000         17.83
+MapReduce (no combiner)         17.830             0.00             0.000         17.83
+Pandas                           0.435             0.00             0.459          0.46
+PySpark DataFrame                0.417            12.37             5.956         18.33
+PySpark RDD                     12.904             8.12            27.658         35.78
+Spark SQL                        0.407             5.33             6.579         11.91
 
 Saved fair_* tables and figures/fig9_fair_benchmark.png to results/member9
-SUCCESS: The process with PID 32972 (child process of PID 32336) has been terminated.
-SUCCESS: The process with PID 32336 (child process of PID 32672) has been terminated.
-SUCCESS: The process with PID 32672 (child process of PID 36744) has been terminated.
+SUCCESS: The process with PID 28936 (child process of PID 43816) has been terminated.
+SUCCESS: The process with PID 43816 (child process of PID 20456) has been terminated.
+SUCCESS: The process with PID 20456 (child process of PID 45380) has been terminated.
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
 
@@ -117,37 +117,11 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
                                                                                 
 
-[Stage 15:>                                                         (0 + 2) / 2]
-
-                                                                                
-
-[Stage 18:>                                                         (0 + 2) / 2]
-
-                                                                                
-
-[Stage 21:>                                                         (0 + 2) / 2]
-
-                                                                                
-
-[Stage 27:=============================>                            (1 + 1) / 2]
-
-                                                                                
-
-[Stage 36:=============================>                            (1 + 1) / 2]
-
-                                                                                
-
-[Stage 42:>                                                         (0 + 2) / 2]
-
-                                                                                
-
 [Stage 48:>                                                         (0 + 4) / 4]
 
 [Stage 48:===========================================>              (3 + 1) / 4]
 
 [Stage 49:>                                                         (0 + 4) / 4]
-
-[Stage 49:===========================================>              (3 + 1) / 4]
 
                                                                                 
 
@@ -157,8 +131,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
 [Stage 51:>                                                         (0 + 4) / 4]
 
-[Stage 51:===========================================>              (3 + 1) / 4]
-
                                                                                 
 
 [Stage 52:>                                                         (0 + 4) / 4]
@@ -166,8 +138,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 [Stage 52:===========================================>              (3 + 1) / 4]
 
 [Stage 53:>                                                         (0 + 4) / 4]
-
-[Stage 53:===========================================>              (3 + 1) / 4]
 
                                                                                 
 
@@ -177,8 +147,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
 [Stage 55:>                                                         (0 + 4) / 4]
 
-[Stage 55:===========================================>              (3 + 1) / 4]
-
                                                                                 
 
 [Stage 56:>                                                         (0 + 4) / 4]
@@ -186,8 +154,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 [Stage 56:===========================================>              (3 + 1) / 4]
 
 [Stage 57:>                                                         (0 + 4) / 4]
-
-[Stage 57:===========================================>              (3 + 1) / 4]
 
                                                                                 
 
@@ -201,35 +167,11 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
                                                                                 
 
-[Stage 60:>                                                         (0 + 4) / 4]
-
-                                                                                
-
-[Stage 66:>                                                         (0 + 4) / 4]
-
-                                                                                
-
-[Stage 69:=============================>                            (2 + 2) / 4]
+[Stage 69:===========================================>              (3 + 1) / 4]
 
                                                                                 
 
 [Stage 72:>                                                         (0 + 4) / 4]
-
-                                                                                
-
-[Stage 75:>                                                         (0 + 4) / 4]
-
-                                                                                
-
-[Stage 78:==============>                                           (1 + 3) / 4]
-
-                                                                                
-
-[Stage 84:==============>                                           (1 + 3) / 4]
-
-                                                                                
-
-[Stage 90:===========================================>              (3 + 1) / 4]
 
                                                                                 
 
@@ -244,8 +186,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
                                                                                 
 
 [Stage 98:>                                                         (0 + 6) / 6]
-
-[Stage 98:=============================>                            (3 + 3) / 6]
 
 [Stage 98:================================================>         (5 + 1) / 6]
 
@@ -281,8 +221,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
 [Stage 105:>                                                        (0 + 6) / 6]
 
-[Stage 105:===============================================>         (5 + 1) / 6]
-
                                                                                 
 
 [Stage 106:>                                                        (0 + 6) / 6]
@@ -291,34 +229,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
 [Stage 107:>                                                        (0 + 6) / 6]
 
-[Stage 107:===============================================>         (5 + 1) / 6]
-
-                                                                                
-
-[Stage 108:>                                                        (0 + 6) / 6]
-
-[Stage 108:============================>                            (3 + 3) / 6]
-
-                                                                                
-
-[Stage 111:============================>                            (3 + 3) / 6]
-
-                                                                                
-
-[Stage 117:>                                                        (0 + 6) / 6]
-
-                                                                                
-
-[Stage 120:===================>                                     (2 + 4) / 6]
-
-                                                                                
-
-[Stage 126:>                                                        (0 + 6) / 6]
-
-                                                                                
-
-[Stage 135:=========>                                               (1 + 5) / 6]
-
                                                                                 
 
 [Stage 144:>                                                        (0 + 8) / 8]
@@ -326,8 +236,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 [Stage 144:=================================================>       (7 + 1) / 8]
 
 [Stage 145:>                                                        (0 + 8) / 8]
-
-[Stage 145:=================================================>       (7 + 1) / 8]
 
                                                                                 
 
@@ -347,17 +255,15 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 
 [Stage 149:>                                                        (0 + 8) / 8]
 
+[Stage 149:=================================================>       (7 + 1) / 8]
+
                                                                                 
 
 [Stage 150:>                                                        (0 + 8) / 8]
 
-[Stage 150:============================>                            (4 + 4) / 8]
-
 [Stage 150:=================================================>       (7 + 1) / 8]
 
 [Stage 151:>                                                        (0 + 8) / 8]
-
-[Stage 151:=================================================>       (7 + 1) / 8]
 
                                                                                 
 
@@ -366,8 +272,6 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 [Stage 152:=================================================>       (7 + 1) / 8]
 
 [Stage 153:>                                                        (0 + 8) / 8]
-
-[Stage 153:=================================================>       (7 + 1) / 8]
 
                                                                                 
 
@@ -378,31 +282,5 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 [Stage 155:>                                                        (0 + 8) / 8]
 
 [Stage 155:=================================================>       (7 + 1) / 8]
-
-                                                                                
-
-[Stage 156:>                                                        (0 + 8) / 8]
-
-                                                                                
-
-[Stage 159:>                                                        (0 + 8) / 8]
-
-[Stage 159:=====================>                                   (3 + 5) / 8]
-
-                                                                                
-
-[Stage 162:==============>                                          (2 + 6) / 8]
-
-                                                                                
-
-[Stage 165:=====================>                                   (3 + 5) / 8]
-
-                                                                                
-
-[Stage 174:>                                                        (0 + 8) / 8]
-
-                                                                                
-
-[Stage 180:=====================>                                   (3 + 5) / 8]
 
                                                                                 

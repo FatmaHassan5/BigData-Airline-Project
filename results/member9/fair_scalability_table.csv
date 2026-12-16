@@ -1,5 +1,5 @@
-input_percent,Pandas,PySpark DataFrame,PySpark RDD,Spark SQL
-25,0.208,0.899,8.458,0.755
-50,0.388,0.775,14.071,0.714
-75,0.546,0.754,19.293,0.719
-100,0.589,0.786,25.7,0.769
+input_percent,MapReduce (combiner),MapReduce (no combiner),Pandas,PySpark DataFrame,PySpark RDD,Spark SQL
+25,7.68,7.9,0.2,0.365,4.155,0.301
+50,10.75,10.62,0.194,0.644,6.865,0.688
+75,14.77,16.48,0.284,0.425,10.361,0.501
+100,17.83,17.83,0.435,0.417,12.904,0.407
